@@ -566,7 +566,7 @@ button{font-family:inherit;}
       <input class="form-input" type="text" id="uAddr" placeholder="العنوان الدقيق" style="margin-bottom:14px">
       <button class="save-btn" onclick="saveProfile()"><i class="fa fa-check"></i> حفظ البيانات</button>
     </div>
-    <a href="https://whatsapp.com/channel/0029VbC6sZiI1rciftWQp23A" target="_blank" class="wa-channel">
+    <a href="https://whatsapp.com/channel/0029VbC6sZiI1rciftWQp23A" class="wa-channel">
       <div><h3>انضم لقناتنا 📢</h3><p>تابع أحدث العروض والخصومات أولاً بأول</p></div>
       <i class="fab fa-whatsapp" style="font-size:34px;opacity:.85"></i>
     </a>
@@ -767,7 +767,7 @@ function updateAdDots(el){
 function adCardClick(action,value){
   if(action==='category')openCatPage(value);
   else if(action==='product'){const p=allProducts.find(x=>x.id===value||x.name===value);if(p)openProdPage(p.id);}
-  else if(action==='url'&&value)window.open(value,'_blank');
+  else if(action==='url'&&value)location.href=value;
 }
 
 // ══ NAVIGATION ══
@@ -963,7 +963,7 @@ function openProdPage(productId){
     </div>
     <div class="pd-cta">
       <button class="btn-primary" onclick="addToCart('${p.id}',this,pdQty);pdQty=1;pdUpdateUI();"><i class="fa fa-bag-shopping"></i> أضف للسلة • <span id="pdTotal">${fmt(pdPrice)}</span> د.ع</button>
-      <a class="btn-wa" href="https://wa.me/9647853492538?text=${encodeURIComponent('أريد الاستفسار عن: '+p.name)}" target="_blank"><i class="fab fa-whatsapp"></i> استفسر عبر واتساب</a>
+      <a class="btn-wa" href="https://wa.me/9647853492538?text=${encodeURIComponent('أريد الاستفسار عن: '+p.name)}"><i class="fab fa-whatsapp"></i> استفسر عبر واتساب</a>
     </div>`;
   showPage('p-product',-1);
 }
@@ -1181,16 +1181,16 @@ function submitOrder(){
   const free=shipIsFree(sub);
   const fee=free?0:rawFee;
   const total=sub-disc+fee;
-  let msg=`*طلب جديد من A-STORE*%0A━━━━━━━━━━━━━━━━━━%0A`;
-  msg+=`👤 ${name}%0A📞 ${phone}%0A📍 ${addr}%0A🚚 ${reg.options[reg.selectedIndex].text}${free?' (مجاني 🎉)':''}%0A`;
-  if(notes)msg+=`📝 ${notes}%0A`;
-  msg+=`━━━━━━━━━━━━━━━━━━%0A`;
-  cart.forEach(i=>msg+=`• ${i.name} × ${i.qty} = ${fmt(parseInt(i.price)*i.qty)} د.ع%0A`);
-  msg+=`━━━━━━━━━━━━━━━━━━%0A💰 المنتجات: ${fmt(sub)} د.ع%0A`;
-  if(disc>0)msg+=`🏷️ خصم: −${fmt(disc)} د.ع%0A`;
-  msg+=`🚚 التوصيل: ${free?'مجاني 🎉':fmt(fee)+' د.ع'}%0A✅ الإجمالي: ${fmt(total)} د.ع`;
+  let msg=`*طلب جديد من A-STORE*\n━━━━━━━━━━━━━━━━━━\n`;
+  msg+=`👤 ${name}\n📞 ${phone}\n📍 ${addr}\n🚚 ${reg.options[reg.selectedIndex].text}${free?' (مجاني 🎉)':''}\n`;
+  if(notes)msg+=`📝 ${notes}\n`;
+  msg+=`━━━━━━━━━━━━━━━━━━\n`;
+  cart.forEach(i=>msg+=`• ${i.name} × ${i.qty} = ${fmt(parseInt(i.price)*i.qty)} د.ع\n`);
+  msg+=`━━━━━━━━━━━━━━━━━━\n💰 المنتجات: ${fmt(sub)} د.ع\n`;
+  if(disc>0)msg+=`🏷️ خصم: −${fmt(disc)} د.ع\n`;
+  msg+=`🚚 التوصيل: ${free?'مجاني 🎉':fmt(fee)+' د.ع'}\n✅ الإجمالي: ${fmt(total)} د.ع`;
   db.ref('orders').push({customer:name,phone,address:addr,zone:reg.options[reg.selectedIndex].text,total,discount:disc,freeShipping:free,status:'new',date:new Date().toLocaleDateString('ar-IQ'),orderNum:'#'+Math.floor(1000+Math.random()*9000),items:cart.map(i=>({name:i.name,qty:i.qty,price:i.price}))});
-  window.open(`https://wa.me/9647853492538?text=${msg}`);
+  location.href='https://wa.me/9647853492538?text='+encodeURIComponent(msg);
   closeOrderModal();
   cart=[];localStorage.setItem('myCartV16','[]');
   shipUnlocked=false;discUnlocked=false;
@@ -1280,6 +1280,14 @@ let _tt;
 function showToast(msg){
   const t=$('toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ══ BACK BUTTON (يستدعيه الأندرويد) ══
+function handleBack(){
+  if($('orderModal').classList.contains('open')){closeOrderModal();return true;}
+  if(navStack.length){navBack();return true;}
+  if(!$('p-home').classList.contains('active')){switchTab('p-home',0);return true;}
+  return false;
 }
 
 // ══ INIT ══
