@@ -1282,6 +1282,23 @@ function showToast(msg){
   clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2800);
 }
 
+// ══ NOTIFICATIONS (من تطبيق الإدارة عبر Firebase) ══
+function initNotifs(){
+  try{
+    const key='lastNotifV1';
+    if(localStorage.getItem(key)===null)localStorage.setItem(key,String(Date.now()));
+    db.ref('notifications').orderByChild('time').limitToLast(5).on('child_added',snap=>{
+      const n=snap.val()||{};
+      const t=parseInt(n.time)||0;
+      if(t<=parseInt(localStorage.getItem(key)||'0'))return;
+      localStorage.setItem(key,String(t));
+      const title=n.title||'A-STORE', body=n.body||'';
+      if(window.AndroidApp&&window.AndroidApp.showNotif)window.AndroidApp.showNotif(title,body);
+      else showToast('🔔 '+title);
+    });
+  }catch(e){}
+}
+
 // ══ BACK BUTTON (يستدعيه الأندرويد) ══
 function handleBack(){
   if($('orderModal').classList.contains('open')){closeOrderModal();return true;}
@@ -1299,6 +1316,7 @@ window.onload=()=>{
   cart=JSON.parse(localStorage.getItem('myCartV16'))||[];
   updateCartBadge();
   syncHeaderOffset();
+  initNotifs();
 };
 </script>
 </body>
