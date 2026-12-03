@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>إدارة الإشعارات</title>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<style>
+:root{--p:#FF5A3C;--pd:#E8441F;--bg:#F6F6F4;--t:#1C1C1E;--t2:#8A8A8E;--l:#ECECE8;--g:#0BA577}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--t);min-height:100vh}
+.top{background:linear-gradient(120deg,var(--p),var(--pd));color:#fff;padding:22px 18px;font-size:18px;font-weight:800}
+.wrap{padding:16px;max-width:520px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--l);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.card h3{font-size:14px;margin-bottom:12px}
+input,textarea{width:100%;padding:13px 14px;background:var(--bg);border:1.5px solid transparent;border-radius:13px;font:inherit;font-size:14px;margin-bottom:10px;outline:none}
+input:focus,textarea:focus{border-color:var(--p);background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{width:100%;padding:14px;border:none;border-radius:14px;background:var(--p);color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.6}
+.row{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--l)}
+.row:last-child{border:none}
+.row .info{flex:1;min-width:0}
+.row b{display:block;font-size:13px}
+.row span{display:block;font-size:12px;color:var(--t2);margin-top:2px;word-break:break-word}
+.row small{font-size:10.5px;color:var(--t2)}
+.del{width:auto;padding:6px 12px;background:#fff;border:1.5px solid var(--l);color:#FF3B30;font-size:12px}
+.empty{text-align:center;color:var(--t2);font-size:13px;padding:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--t);color:#fff;padding:11px 22px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;z-index:10}
+#lock .card{width:100%;max-width:340px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="card">
+    <h3>🔒 دخول الإدارة</h3>
+    <input id="pin" type="password" inputmode="numeric" placeholder="الرمز السري">
+    <button onclick="unlock()">دخول</button>
+  </div>
+</div>
+
+<div class="top">🔔 إرسال إشعار للمتجر</div>
+<div class="wrap">
+  <div class="card">
+    <h3>إشعار جديد</h3>
+    <input id="title" type="text" maxlength="60" placeholder="العنوان (مثال: عرض اليوم 🔥)">
+    <textarea id="body" maxlength="200" placeholder="نص الإشعار"></textarea>
+    <button id="sendBtn" onclick="sendNotif()">إرسال الإشعار</button>
+  </div>
+  <div class="card">
+    <h3>آخر الإشعارات المرسلة</h3>
+    <div id="list"><div class="empty">جاري التحميل...</div></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ⚠️ غيّر هذا الرمز قبل الرفع
+const ADMIN_PIN = '1234';
+
+firebase.initializeApp({ databaseURL: 'https://alamristore-ad281-default-rtdb.firebaseio.com' });
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+function unlock(){
+  if($('pin').value===ADMIN_PIN){
+    sessionStorage.setItem('adm','1');
+    $('lock').style.display='none';
+  } else { toast('الرمز غير صحيح'); }
+}
+if(sessionStorage.getItem('adm')==='1')$('lock').style.display='none';
+
+function sendNotif(){
+  const title=$('title').value.trim(), body=$('body').value.trim();
+  if(!title||!body){toast('اكتب العنوان والنص');return;}
+  const btn=$('sendBtn'); btn.disabled=true;
+  db.ref('notifications').push({title,body,time:Date.now()})
+    .then(()=>{toast('✅ تم الإرسال');$('title').value='';$('body').value='';})
+    .catch(()=>toast('❌ فشل الإرسال'))
+    .finally(()=>{btn.disabled=false;});
+}
+
+function delNotif(id){
+  if(!confirm('حذف هذا الإشعار من السجل؟'))return;
+  db.ref('notifications/'+id).remove().then(()=>toast('تم الحذف'));
+}
+
+db.ref('notifications').orderByChild('time').limitToLast(20).on('value',snap=>{
+  const list=$('list'); list.innerHTML='';
+  const items=[]; snap.forEach(c=>{items.push({id:c.key,...c.val()});});
+  items.reverse();
+  if(!items.length){list.innerHTML='<div class="empty">ما في إشعارات بعد</div>';return;}
+  items.forEach(n=>{
+    const row=document.createElement('div'); row.className='row';
+    const info=document.createElement('div'); info.className='info';
+    const b=document.createElement('b'); b.textContent=n.title||'';
+    const s=document.createElement('span'); s.textContent=n.body||'';
+    const sm=document.createElement('small'); sm.textContent=new Date(n.time||0).toLocaleString('ar-IQ');
+    info.append(b,s,sm);
+    const d=document.createElement('button'); d.className='del'; d.textContent='حذف';
+    d.onclick=()=>delNotif(n.id);
+    row.append(info,d); list.appendChild(row);
+  });
+},()=>{$('list').innerHTML='<div class="empty">تعذّر تحميل السجل</div>';});
+</script>
+</body>
+</html>
