@@ -556,6 +556,52 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
 #ux-splash b{font-size:22px;font-weight:900;letter-spacing:.5px;animation:fadeUp .6s var(--ease) .1s both}
 @keyframes uxOut{to{opacity:0;visibility:hidden}}
 </style>
+<style id="ux-feat">
+/* ══ ux-feat: favorites · skeleton · my orders ══ */
+.fa-receipt{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z'/%3E%3Cpath d='M8 8h8M8 12h8M8 16h5'/%3E%3C/svg%3E")}
+.fav-btn{position:absolute;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.94);border:none;color:#A0A0A6;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.16);z-index:4;cursor:pointer;padding:0;transition:transform .2s var(--ease),color .2s}
+.fav-btn:active{transform:scale(.8)}
+.fav-btn.on{color:#FF3B5C}
+.fav-btn.on i{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z'/%3E%3C/svg%3E");animation:popIn .3s var(--ease)}
+.mini-card .fav-btn{top:74px;right:8px}
+.prod-row{position:relative}
+.prod-row .fav-btn{top:15px;right:15px;width:30px;height:30px;font-size:16px}
+.pd-fav{left:66px;width:44px;height:44px;border-radius:15px;font-size:20px}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hub-tile{background:#fff;border-radius:22px;padding:14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s var(--ease)}
+.hub-tile:active{transform:scale(.96)}
+.hub-ic{width:42px;height:42px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.hub-tile b{display:block;font-size:13px;font-weight:900}
+.hub-tile small{font-size:10.5px;color:var(--text2);font-weight:800}
+.sub-head{display:flex;align-items:center;gap:10px;padding:16px 16px 8px}
+.sub-head h2{font-size:19px;font-weight:900;flex:1}
+.sub-back{width:42px;height:42px;border-radius:15px;background:#fff;box-shadow:var(--shadow);border:none;color:var(--text);font-size:19px;display:flex;align-items:center;justify-content:center}
+.ord-card{background:#fff;border-radius:24px;padding:16px;margin:0 16px 12px;box-shadow:var(--shadow)}
+.ord-top{display:flex;justify-content:space-between;align-items:center}
+.ord-num{font-weight:900;font-size:14px}
+.ord-date{font-size:10.5px;color:var(--text2);font-weight:800;margin-top:2px}
+.ord-chip{font-size:10.5px;font-weight:900;padding:5px 12px;border-radius:999px;background:var(--primary-soft);color:var(--primary-dark)}
+.ord-chip.done{background:var(--green-soft);color:var(--green)}
+.ord-chip.bad{background:rgba(255,59,48,.1);color:var(--red)}
+.ord-steps{display:flex;align-items:flex-start;margin:16px 0 12px}
+.ord-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;font-size:9.5px;font-weight:800;color:var(--text2);text-align:center}
+.ord-step::before{content:"";position:absolute;top:11px;right:50%;width:100%;height:3px;background:var(--line);z-index:0}
+.ord-step:first-child::before{display:none}
+.ord-step.on::before{background:var(--primary)}
+.ord-dot{width:24px;height:24px;border-radius:50%;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;position:relative;z-index:1}
+.ord-step.on .ord-dot{background:var(--primary)}
+.ord-step.on{color:var(--text)}
+.ord-items{font-size:11px;color:var(--text2);font-weight:700;line-height:1.8;border-top:1px dashed var(--line);padding-top:10px}
+.ord-total{display:flex;justify-content:space-between;margin-top:8px;font-weight:900;font-size:13px}
+.ord-total span:last-child{color:var(--primary)}
+#ux-skel{padding:12px 16px}
+.sk{background:linear-gradient(90deg,#ECECE8 25%,#F6F6F3 50%,#ECECE8 75%);background-size:200% 100%;animation:skMove 1.2s linear infinite;border-radius:18px}
+@keyframes skMove{to{background-position:-200% 0}}
+.sk-hero{height:96px;border-radius:26px;margin-bottom:14px}
+.sk-chips{display:flex;gap:8px;margin-bottom:16px}.sk-chips .sk{width:84px;height:38px;border-radius:14px;flex-shrink:0}
+.sk-row{display:flex;gap:10px;margin-bottom:14px}.sk-row .sk{flex:1;height:176px;border-radius:22px}
+.sk-line{height:84px;margin-bottom:10px;border-radius:22px}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -585,6 +631,7 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
     <input class="search-input" id="searchInput" placeholder="ابحث عن منتج أو فئة..." oninput="onSearchInput()">
   </div>
 
+  <div id="ux-skel"><div class="sk sk-hero"></div><div class="sk-chips"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk-row"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div><div class="sk sk-line"></div><div class="sk sk-line"></div></div>
   <div id="searchWrap" style="display:none">
     <div style="padding:10px 18px 4px;font-size:11px;font-weight:800;color:var(--text2)" id="searchLabel"></div>
     <div class="prod-list" id="searchList"></div>
@@ -744,6 +791,10 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
       <h3 class="user-name" id="displayName">مرحباً بك 👋</h3>
       <p class="user-sub">A-STORE — تسوق بكل سهولة</p>
     </div>
+    <div class="hub">
+      <div class="hub-tile" onclick="navTo('p-favs',4)"><div class="hub-ic"><i class="fa fa-heart"></i></div><div><b>المفضلة</b><small id="hubFav">0 منتج</small></div></div>
+      <div class="hub-tile" onclick="navTo('p-orders',4)"><div class="hub-ic"><i class="fa fa-receipt"></i></div><div><b>طلباتي</b><small id="hubOrd">0 طلب</small></div></div>
+    </div>
     <div class="card">
       <h4><i class="fa fa-id-card"></i> معلومات الشحن</h4>
       <input class="form-input" type="text" id="uName" placeholder="الاسم الكامل" style="margin-bottom:10px">
@@ -756,6 +807,17 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
       <i class="fab fa-whatsapp" style="font-size:34px;opacity:.85"></i>
     </a>
   </div>
+</div>
+
+<!-- ⑧ FAVORITES -->
+<div id="p-favs" class="page-node">
+  <div class="sub-head"><button class="sub-back" onclick="navBack()"><i class="fa fa-arrow-right"></i></button><h2>المفضلة</h2></div>
+  <div class="prod-list" id="favList"></div>
+</div>
+<!-- ⑨ MY ORDERS -->
+<div id="p-orders" class="page-node">
+  <div class="sub-head"><button class="sub-back" onclick="navBack()"><i class="fa fa-arrow-right"></i></button><h2>طلباتي</h2></div>
+  <div id="ordList"></div>
 </div>
 
 <!-- ORDER MODAL -->
@@ -1508,6 +1570,63 @@ window.onload=()=>{
 /* native feel: light haptics on taps (no-op if unsupported) */
 document.addEventListener('click',function(e){try{if(navigator.vibrate&&e.target.closest('button,.chip,.sort-chip,.nav-btn,.cat-row,.prod-row,.mini-card,.ad-card,.reel-act,.cs-opt,.hdr-icon-btn'))navigator.vibrate(8)}catch(_){}},true);
 document.addEventListener('contextmenu',function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
+</script>
+<script id="ux-feat">
+(function(){
+const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}};
+let favs=LS('favsV1',[]), orders=LS('myOrdersV1',[]), st={}, subs={};
+const saveF=()=>localStorage.setItem('favsV1',JSON.stringify(favs));
+const saveO=()=>localStorage.setItem('myOrdersV1',JSON.stringify(orders));
+const favBtn=(id,cls)=>`<button class="fav-btn${favs.includes(id)?' on':''} ${cls||''}" data-id="${id}" onclick="event.stopPropagation();toggleFav('${id}')"><i class="fa fa-heart"></i></button>`;
+window.toggleFav=function(id){
+  const on=favs.includes(id);
+  favs=on?favs.filter(x=>x!==id):[id,...favs]; saveF();
+  document.querySelectorAll('.fav-btn[data-id="'+id+'"]').forEach(b=>b.classList.toggle('on',!on));
+  showToast(on?'تمت الإزالة من المفضلة':'❤️ أُضيف إلى المفضلة');
+  hub(); if(document.getElementById('p-favs').classList.contains('active'))renderFavs();
+};
+// inject hearts into existing card renderers
+const _mc=miniCard; miniCard=function(p,i,r){return _mc(p,i,r).replace('<img class="mini-img"',favBtn(p.id)+'<img class="mini-img"')};
+const _pr=prodRow; prodRow=function(p,i){return _pr(p,i).replace('<img class="pr-img"',favBtn(p.id)+'<img class="pr-img"')};
+const _op=openProdPage; openProdPage=function(id){_op(id);const hero=document.querySelector('#prodDetailContent .pd-hero');if(hero)hero.insertAdjacentHTML('beforeend',favBtn(id,'pd-round-btn pd-fav'))};
+function renderFavs(){
+  const list=favs.map(id=>allProducts.find(p=>p.id===id)).filter(Boolean);
+  document.getElementById('favList').innerHTML=list.length?list.map((p,i)=>prodRow(p,i)).join(''):'<div class="empty-note"><i class="fa fa-heart"></i>لم تضف أي منتج للمفضلة بعد<br><small>اضغط على القلب في أي منتج لحفظه هنا</small></div>';
+}
+// my orders
+const STEPS=['استلام الطلب','قيد التجهيز','في الطريق','تم التسليم'];
+function level(s){s=String(s||'new').toLowerCase();
+  if(/cancel|reject|ملغ|مرفوض/.test(s))return -1;
+  if(/deliver|done|complete|تم|مكتمل|سلم/.test(s))return 3;
+  if(/ship|way|out|transit|طريق|توصيل/.test(s))return 2;
+  if(/prepar|process|confirm|accept|جهز|تجهيز|مؤكد/.test(s))return 1;
+  return 0;}
+function renderOrders(){
+  const box=document.getElementById('ordList');
+  if(!orders.length){box.innerHTML='<div class="empty-note"><i class="fa fa-receipt"></i>لا توجد طلبات بعد<br><small>طلباتك المرسلة ستظهر هنا مع حالتها</small></div>';return}
+  box.innerHTML=orders.map(o=>{const lv=level(st[o.key]);const chip=lv<0?'<span class="ord-chip bad">ملغي</span>':lv===3?'<span class="ord-chip done">تم التسليم</span>':`<span class="ord-chip">${STEPS[lv]}</span>`;
+    const steps=lv<0?'':`<div class="ord-steps">${STEPS.map((t,i)=>`<div class="ord-step${i<=lv?' on':''}"><div class="ord-dot">${i<=lv?'<i class="fa fa-check"></i>':''}</div>${t}</div>`).join('')}</div>`;
+    return `<div class="ord-card"><div class="ord-top"><div><div class="ord-num">${o.num||'#'}</div><div class="ord-date">${o.date||''}</div></div>${chip}</div>${steps}<div class="ord-items">${(o.items||[]).map(i=>escHtml(i.name)+' × '+i.qty).join(' ، ')}</div><div class="ord-total"><span>الإجمالي</span><span>${fmt(o.total)} د.ع</span></div></div>`}).join('');
+}
+function watch(o){if(subs[o.key])return;subs[o.key]=1;try{db.ref('orders/'+o.key+'/status').on('value',s=>{st[o.key]=s.val();if(document.getElementById('p-orders').classList.contains('active'))renderOrders()},()=>{})}catch(_){}}
+orders.slice(0,12).forEach(watch);
+const _so=submitOrder; submitOrder=function(){
+  const orig=db.ref;
+  db.ref=function(path){const r=orig.call(db,path);
+    if(path==='orders'){const pu=r.push.bind(r);r.push=function(v){const ref=pu(v);
+      const o={key:ref.key,num:v.orderNum,date:v.date,total:v.total,items:v.items};
+      orders=[o,...orders].slice(0,30);saveO();watch(o);hub();return ref}}
+    return r};
+  try{_so()}finally{db.ref=orig}
+};
+function hub(){const a=document.getElementById('hubFav'),b=document.getElementById('hubOrd');
+  if(a)a.textContent=favs.length+' منتج';if(b)b.textContent=orders.length+' طلب'}
+const _sp=showPage; showPage=function(id,n,y){_sp(id,n,y);if(id==='p-favs')renderFavs();if(id==='p-orders')renderOrders();hub()};
+hub();
+// skeleton until data arrives
+const sk=document.getElementById('ux-skel'),t0=Date.now();
+const iv=setInterval(()=>{if(allProducts.length||allCategories.length||Date.now()-t0>8000){sk&&sk.remove();clearInterval(iv)}},120);
+})();
 </script>
 </body>
 </html>
