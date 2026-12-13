@@ -695,6 +695,14 @@ html[data-theme="dark"] .theme-seg button.on{background:#2A2A33}
 html[data-theme="dark"] .modal-handle{background:#3A3A44}
 html[data-theme="dark"] .hero-card,html[data-theme="dark"] .user-card{box-shadow:0 18px 36px -14px rgba(255,74,40,.35)}
 </style>
+<style id="ux-ads">
+.ad-card.tp-top .ad-card-body{top:0;bottom:auto}
+.ad-card.tp-center .ad-card-body{top:50%;bottom:auto;transform:translateY(-50%)}
+.ad-card.tp-top .ad-card-tag{top:auto;bottom:10px}
+.ad-card.tb-light .ad-card-body{background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ad-card.tb-purple .ad-card-body{background:linear-gradient(135deg,rgba(255,124,77,.88),rgba(255,74,40,.88))}
+.ad-card.tb-none .ad-card-grad{display:none}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -1127,20 +1135,20 @@ function applyBanner(data){
 function renderAds(adCardsData){
   const sec=$('adSection'), list=$('adCardsList'), dots=$('adDots');
   if(!sec||!list)return;
-  let cards=adCardsData?Object.values(adCardsData).filter(c=>c.active!==false):sampleAds();
+  let cards=adCardsData?Object.values(adCardsData).filter(c=>c.active!==false).sort((a,b)=>(a.ts||0)-(b.ts||0)):sampleAds();
   if(!cards.length){sec.style.display='none';return;}
   sec.style.display='block';
   if(dots)dots.innerHTML=cards.map((_,i)=>`<div class="ad-dot${i===0?' active':''}"></div>`).join('');
   list.innerHTML=cards.map((c,i)=>`
-    <div class="ad-card${i===0?' featured':''}" style="animation-delay:${i*80}ms" onclick="adCardClick('${esc(c.action||'')}','${esc(c.actionValue||'')}')">
+    <div class="ad-card${i===0?' featured':''} tp-${esc(c.textPos||'bottom')} tb-${esc(c.textBg||'dark')}" style="animation-delay:${i*80}ms" onclick="adCardClick('${esc(c.action||'')}','${esc(c.actionValue||'')}')">
       ${c.img?`<img class="ad-card-img" src="${c.img}" loading="lazy" onerror="this.parentNode.querySelector('.ad-card-img').style.display='none'">`:`<div class="ad-card-ph">🛍️</div>`}
       <div class="ad-card-grad"></div>
       ${c.badge?`<div class="ad-card-badge">${escHtml(c.badge)}</div>`:''}
       ${c.showTag!==false?`<div class="ad-card-tag">إعلان</div>`:''}
       <div class="ad-card-body">
         ${c.title?`<div class="ad-card-title">${escHtml(c.title)}</div>`:''}
-        ${c.subtitle?`<div class="ad-card-sub">${escHtml(c.subtitle)}</div>`:''}
-        <div class="ad-card-cta"><i class="fa fa-bolt" style="font-size:8px"></i> تسوق الآن</div>
+        ${(c.subtitle||c.subtext)?`<div class="ad-card-sub">${escHtml(c.subtitle||c.subtext)}</div>`:''}
+        <div class="ad-card-cta"><i class="fa fa-bolt" style="font-size:8px"></i> ${escHtml(c.cta||'تسوق الآن')}</div>
       </div>
     </div>`).join('');
 }
