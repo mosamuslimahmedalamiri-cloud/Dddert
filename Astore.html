@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<script>(function(){try{var t=localStorage.getItem('uxTheme')||'light';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}})()</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FF5A3C">
 <title>A-STORE</title>
@@ -661,6 +663,38 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
 .ed-line:last-child{border:none}
 .ed-name{font-weight:800;font-size:13px;flex:1}
 </style>
+<style id="ux-dark">
+.theme-seg{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:18px}
+.theme-seg button{flex:1;height:44px;border:none;border-radius:14px;background:transparent;color:var(--text2);font-family:'Cairo';font-weight:900;font-size:12.5px;transition:.2s}
+.theme-seg button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+html{transition:background .3s}
+/* ══ DARK THEME — midnight ══ */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0E0E12;--card:#1A1A20;--text:#F3F3F6;--text2:#9C9CA8;--line:#2A2A33;--primary-soft:rgba(255,90,60,.16);--green-soft:rgba(11,165,119,.16);--shadow:0 2px 14px rgba(0,0,0,.4);--shadow-lg:0 14px 36px rgba(0,0,0,.55)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--text)}
+html[data-theme="dark"] .app-header{background:rgba(14,14,18,.86);border-bottom-color:rgba(255,255,255,.05)}
+html[data-theme="dark"] .hdr-icon-btn,html[data-theme="dark"] .search-input,html[data-theme="dark"] .chip:not(.active),html[data-theme="dark"] .mini-card,html[data-theme="dark"] .prod-row,html[data-theme="dark"] .more-btn,html[data-theme="dark"] .cat-row,html[data-theme="dark"] .sort-chip:not(.active),html[data-theme="dark"] .qty-stepper,html[data-theme="dark"] .pd-cta,html[data-theme="dark"] .cart-row,html[data-theme="dark"] .checkout-card,html[data-theme="dark"] .modal-sheet,html[data-theme="dark"] .card,html[data-theme="dark"] .hdr-loc,html[data-theme="dark"] .hub-tile,html[data-theme="dark"] .sub-back,html[data-theme="dark"] .ord-card,html[data-theme="dark"] .rw-card,html[data-theme="dark"] .rd-card,html[data-theme="dark"] .ord-tabs,html[data-theme="dark"] .pd-sheet,html[data-theme="dark"] .cs-drop,html[data-theme="dark"] .promo-icon{background:var(--card)}
+html[data-theme="dark"] .form-input,html[data-theme="dark"] .cs-trigger,html[data-theme="dark"] .cs-trigger.open{background:#24242C;color:var(--text)}
+html[data-theme="dark"] .form-input:focus{background:#2A2A33}
+html[data-theme="dark"] .nav-bar{background:rgba(26,26,32,.88);border-color:rgba(255,255,255,.08);box-shadow:0 18px 44px rgba(0,0,0,.6)}
+html[data-theme="dark"] .pd-round-btn,html[data-theme="dark"] .fav-btn{background:rgba(30,30,37,.88);color:var(--text)}
+html[data-theme="dark"] .fav-btn.on{color:#FF5C7A}
+html[data-theme="dark"] .btn-wa{background:rgba(31,191,99,.12);border-color:rgba(31,191,99,.4)}
+html[data-theme="dark"] .pts-chip,html[data-theme="dark"] .cart-pts{background:rgba(245,165,36,.16);color:#FFC24D}
+html[data-theme="dark"] .ord-lock{background:#24242C}
+html[data-theme="dark"] .ord-tag{background:rgba(99,102,241,.22);color:#A5B4FC}
+html[data-theme="dark"] .past-sum{background:rgba(11,165,119,.14)}
+html[data-theme="dark"] .rd-code{background:rgba(11,165,119,.12)}
+html[data-theme="dark"] .rw-btn:disabled{background:#2E2E36;color:#6E6E78;box-shadow:none}
+html[data-theme="dark"] .rw-cost,html[data-theme="dark"] .rw-cost i{color:#FFC24D}
+html[data-theme="dark"] .mini-img,html[data-theme="dark"] .pr-img,html[data-theme="dark"] .rw-img{background:#24242C}
+html[data-theme="dark"] .sk{background:linear-gradient(90deg,#1E1E25 25%,#2A2A33 50%,#1E1E25 75%);background-size:200% 100%}
+html[data-theme="dark"] .liquid-wrap{background:var(--line)}
+html[data-theme="dark"] .toast{background:rgba(58,58,66,.95)}
+html[data-theme="dark"] .theme-seg{background:#101015}
+html[data-theme="dark"] .theme-seg button.on{background:#2A2A33}
+html[data-theme="dark"] .modal-handle{background:#3A3A44}
+html[data-theme="dark"] .hero-card,html[data-theme="dark"] .user-card{box-shadow:0 18px 36px -14px rgba(255,74,40,.35)}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -854,6 +888,10 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
     <div class="hub">
       <div class="hub-tile" onclick="navTo('p-favs',4)"><div class="hub-ic"><i class="fa fa-heart"></i></div><div><b>المفضلة</b><small id="hubFav">0 منتج</small></div></div>
       <div class="hub-tile" onclick="navTo('p-orders',4)"><div class="hub-ic"><i class="fa fa-receipt"></i></div><div><b>طلباتي</b><small id="hubOrd">0 طلب</small></div></div>
+    </div>
+    <div class="card">
+      <h4><i class="fa fa-sparkle"></i> المظهر</h4>
+      <div class="theme-seg" id="themeSeg"><button data-t="light" onclick="setTheme('light')">☀️ فاتح</button><button data-t="dark" onclick="setTheme('dark')">🌙 داكن</button><button data-t="auto" onclick="setTheme('auto')">🔄 تلقائي</button></div>
     </div>
     <div class="card">
       <h4><i class="fa fa-id-card"></i> معلومات الشحن</h4>
@@ -1673,6 +1711,24 @@ window.onload=()=>{
 document.addEventListener('click',function(e){try{if(navigator.vibrate&&e.target.closest('button,.chip,.sort-chip,.nav-btn,.cat-row,.prod-row,.mini-card,.ad-card,.reel-act,.cs-opt,.hdr-icon-btn'))navigator.vibrate(8)}catch(_){}},true);
 document.addEventListener('contextmenu',function(e){if(!/INPUT|TEXTAREA/.test(e.target.tagName))e.preventDefault()});
 </script>
+<script id="ux-tg">
+(function(){
+  var T='9073056268:AAEsEU7T-g6AwFRhJB6MouKgfQ1EJTiF26Y',CHATS=['-1006099474690','26757714'];
+  var esc=function(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+  var n=function(x){return (parseInt(x)||0).toLocaleString('en-US')};
+  window.tgNotify=function(text){
+    var html=esc(text).replace(/\*(.+?)\*/g,'<b>$1</b>');
+    CHATS.forEach(function(c){try{fetch('https://api.telegram.org/bot'+T+'/sendMessage?chat_id='+encodeURIComponent(c)+'&parse_mode=HTML&text='+encodeURIComponent(html),{mode:'no-cors'})}catch(e){}});
+  };
+  window.tgOrder=function(v){
+    var items=(v.items||[]).map(function(i){return '• '+i.name+' × '+i.qty+' — '+n((parseInt(i.price)||0)*i.qty)}).join('\n');
+    return '*🛒 طلب جديد '+(v.orderNum||'')+'*\n👤 '+v.customer+'\n📞 '+v.phone+'\n📍 '+(v.zone||'')+' — '+(v.address||'')
+      +(v.notes?'\n📝 '+v.notes:'')+'\n━━━━━━━━━━\n'+items+'\n━━━━━━━━━━\n'
+      +(v.discount>0?'🏷️ خصم: -'+n(v.discount)+'\n':'')+(v.freeShipping?'🚚 توصيل مجاني\n':'')
+      +'💰 *الإجمالي: '+n(v.total)+' د.ع*'+(v.pointsEarned>0?'\n⭐ نقاط الطلب: '+n(v.pointsEarned):'');
+  };
+})();
+</script>
 <script id="ux-ask">
 var _askCb=null;
 function uxAsk(title,sub,okLabel,cb,danger){
@@ -1742,7 +1798,7 @@ function renderOrders(){
 }
 function watch(o){if(subs[o.key])return;subs[o.key]=1;try{db.ref('orders/'+o.key).on('value',function(s){var v=s.val();if(v){live[o.key]=v;st[o.key]=v.status}if(document.getElementById('p-orders').classList.contains('active'))renderOrders()},function(){})}catch(_){}}
 orders.slice(0,40).forEach(watch);
-const waSend=function(){};
+const waSend=function(m){try{window.tgNotify(m)}catch(_){}};
 const profPhone=function(){try{return JSON.parse(localStorage.getItem('profileV16')||'{}').phone||''}catch(_){return ''}};
 // ---- cancel ----
 window.cancelOrder=function(key){
@@ -1813,7 +1869,7 @@ const _so=submitOrder; submitOrder=function(){
   const orig=db.ref;
   db.ref=function(path){const r=orig.call(db,path);
     if(path==='orders'){const pu=r.push.bind(r);r.push=function(v){try{v.pointsEarned=window.cartPts?window.cartPts():0;v.pk=window.pkeyOf?window.pkeyOf(v.phone):"";v.rawFee=parseInt((document.getElementById('ordRegion')||{}).value)||0;v.notes=((document.getElementById('ordNotes')||{}).value||'').trim();v.items=(v.items||[]).map(function(it,ix){return Object.assign({},it,{id:(cart[ix]&&cart[ix].id)||null,img:(cart[ix]&&cart[ix].img)||null})})}catch(_){}
-      const ref=pu(v);
+      const ref=pu(v);try{window.tgNotify(window.tgOrder(v))}catch(_){}
       const o={key:ref.key,num:v.orderNum,orderNum:v.orderNum,date:v.date,total:v.total,items:v.items,customer:v.customer,phone:v.phone,address:v.address,zone:v.zone,discount:v.discount,freeShipping:v.freeShipping,rawFee:v.rawFee,pointsEarned:v.pointsEarned,status:'new'};
       orders=[o,...orders].slice(0,100);saveO();watch(o);hub();return ref}}
     return r};
@@ -1866,6 +1922,7 @@ window.redeemReward=function(id){
     var r=db.ref('redeems').push({phone:k,rawPhone:pr.phone||'',name:pr.name||'',itemId:it.id,itemName:it.name,cost:cost,status:'new',ts:now,date:new Date().toLocaleDateString('ar-IQ')});
     db.ref('points/'+k+'/history').push({ts:now,delta:-cost,reason:'استبدال: '+it.name});
     var e={key:r.key,name:it.name,cost:cost,ts:now};rds=[e].concat(rds).slice(0,30);localStorage.setItem('myRedeemsV1',JSON.stringify(rds));watchR(e);
+    try{window.tgNotify('*🎁 طلب استبدال نقاط*\n👤 '+(pr.name||'')+'\n📞 '+(pr.phone||'')+'\n🎯 '+it.name+'\n⭐ '+fmt(cost)+' نقطة')}catch(_){}
     showToast('🎁 تم إرسال طلب الاستبدال');render()})})};
 function render(){
   var b=$('ptsBal');if(b)b.textContent=fmt(bal);
@@ -1880,6 +1937,17 @@ function render(){
 }
 const _sp=showPage;showPage=function(id,n,y){_sp(id,n,y);if(id==='p-points')render()};
 render();
+})();
+</script>
+<script id="ux-theme">
+(function(){
+  function apply(){var t=localStorage.getItem('uxTheme')||'light';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme',d?'dark':'light');
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0E0E12':'#FF5A3C');
+    document.querySelectorAll('#themeSeg button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===t)})}
+  window.setTheme=function(t){localStorage.setItem('uxTheme',t);apply()};
+  try{window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',apply)}catch(e){}
+  apply();
 })();
 </script>
 </body>
