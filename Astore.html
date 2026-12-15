@@ -2229,7 +2229,7 @@ function errMsg(e){switch(e&&e.code){
   case 'auth/user-not-found':case 'auth/wrong-password':case 'auth/invalid-credential':case 'auth/invalid-login-credentials':return 'الرقم أو كلمة المرور غير صحيحة';
   case 'auth/too-many-requests':return 'محاولات كثيرة — حاول بعد قليل';
   case 'auth/network-request-failed':return 'تحقق من اتصالك بالإنترنت';
-  case 'auth/operation-not-allowed':case 'auth/admin-restricted-operation':return 'تسجيل الدخول بالبريد غير مفعّل في Firebase';
+  case 'auth/operation-not-allowed':case 'auth/admin-restricted-operation':return 'خدمة الحسابات غير مفعّلة في Firebase ('+e.code+')';
   default:return 'تعذّر إتمام العملية ('+((e&&e.code)||'unknown')+')'}}
 function authErr(m,ok){var e=$('authErr');e.textContent=m;e.className='auth-err'+(ok?' ok':'');e.style.display=m?'block':'none'}
 function busy(b){['authBtnReg','authBtnLog'].forEach(function(id){var x=$(id);if(x){x.disabled=b;x.style.opacity=b?.6:1}})}
