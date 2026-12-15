@@ -1072,7 +1072,7 @@ const firebaseConfig = {
 };
 const AUTH_ON = firebaseConfig.apiKey.indexOf('PASTE') < 0;
 firebase.initializeApp(firebaseConfig);
-if(AUTH_ON){firebase.auth().signInAnonymously().catch(function(e){console.warn('anonymous auth failed',e&&e.code)})}
+if(AUTH_ON){firebase.auth().signInAnonymously().catch(function(e){window.__authErr=e&&e.code;console.warn('anonymous auth failed',e&&e.code)})}
 window.onAuth=function(fn){
   if(!AUTH_ON||firebase.auth().currentUser){fn();return}
   var un=firebase.auth().onAuthStateChanged(function(u){if(u){un();fn()}});
@@ -2100,7 +2100,7 @@ var curPd=null;
 var _pq=pdChangeQty;pdChangeQty=function(d){_pq(d);var s=stockOf(allProducts.find(function(x){return x.id===curPd}));
   if(s!==null&&pdQty>s){pdQty=Math.max(1,s);pdUpdateUI();showToast('المتوفر '+s+' فقط')}};
 var _so=submitOrder;submitOrder=function(){
-  if(AUTH_ON&&!firebase.auth().currentUser){showToast('جاري تجهيز الاتصال...');firebase.auth().signInAnonymously().then(function(){submitOrder()}).catch(function(){showToast('⚠️ تعذّر الاتصال، حاول لاحقاً')});return}
+  if(AUTH_ON&&!firebase.auth().currentUser){showToast('جاري تجهيز الاتصال...');firebase.auth().signInAnonymously().then(function(){submitOrder()}).catch(function(e){showToast('⚠️ تعذّر الاتصال: '+((e&&e.code)||'unknown'))});return}
   for(var k=0;k<cart.length;k++){var it=cart[k],s=stockOf(allProducts.find(function(x){return x.id===it.id}));
     if(s!==null&&it.qty>s){showToast('⚠️ '+it.name+': المتوفر '+s+' فقط');return}}
   _so()};
