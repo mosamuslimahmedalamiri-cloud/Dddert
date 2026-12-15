@@ -2261,14 +2261,21 @@ window.doRegister=function(){
   if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){authErr('البريد الإلكتروني غير صالح');return}
   var email=mail||(k+DOM);authErr('');busy(true);
   var u=cu(),cred=firebase.auth.EmailAuthProvider.credential(email,pass);
-  var pr=(u&&u.isAnonymous)?u.linkWithCredential(cred):firebase.auth().createUserWithEmailAndPassword(email,pass);
-  pr.then(function(r){var user=(r&&r.user)||cu();
+  var how=(u&&u.isAnonymous)?'link':'create';
+  var finish=function(r){var user=(r&&r.user)||cu();
     return db.ref('users/'+user.uid).set({name:name,phone:phone,pk:k,addr:addr,email:mail,ts:Date.now()}).then(function(){
       busy(false);applyProfile({name:name,phone:phone,addr:addr});renderAcct();closeAuth();
       showToast('🎉 تم إنشاء حسابك');
       if(ctx==='checkout'){try{openOrderModal()}catch(_){}}
       try{window.tgNotify&&window.tgNotify('*👤 حساب جديد*\n'+name+'\n📞 '+phone)}catch(_){}
-    })}).catch(function(e){busy(false);authErr(errMsg(e))});
+    })};
+  var pr=(how==='link')?u.linkWithCredential(cred):firebase.auth().createUserWithEmailAndPassword(email,pass);
+  pr.then(finish).catch(function(e){
+    if(how==='link'&&e&&e.code==='auth/operation-not-allowed'){
+      return firebase.auth().createUserWithEmailAndPassword(email,pass).then(finish).catch(function(e2){busy(false);authErr(errMsg(e2)+' [create]')});
+    }
+    busy(false);authErr(errMsg(e)+' ['+how+']');
+  });
 };
 window.doLoginAcct=function(){
   var id=val('alId'),pass=$('alPass').value,email=emailFor(id);
