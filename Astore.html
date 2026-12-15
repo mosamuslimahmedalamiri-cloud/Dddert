@@ -9,6 +9,7 @@
 <title>A-STORE</title>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* ══ DESIGN TOKENS ══ */
@@ -964,7 +965,7 @@ html[data-theme="dark"] .cp-row{background:var(--card)}
 <!-- ⑩ POINTS -->
 <div id="p-points" class="page-node">
   <div class="sub-head"><button class="sub-back" onclick="navBack()"><i class="fa fa-arrow-right"></i></button><h2>نقاطي</h2></div>
-  <div class="pts-hero"><small>رصيدك الحالي</small><div class="pts-num"><i class="fa fa-star"></i><span id="ptsBal">0</span></div><div class="pts-sub">تُضاف النقاط بعد توصيل طلبك</div></div>
+  <div class="pts-hero"><small>رصيدك الحالي</small><div class="pts-num"><i class="fa fa-star"></i><span id="ptsBal">0</span></div><div class="pts-sub" id="ptsSub">تُضاف النقاط بعد توصيل طلبك</div></div>
   <div class="card" id="ptsGate" style="margin:0 16px 12px;display:none">
     <h4><i class="fa fa-user"></i> رقمك لتجميع النقاط</h4>
     <input class="form-input" type="tel" id="ptsPhone" placeholder="رقم الهاتف (07xxxxxxxx)" style="margin-bottom:10px">
@@ -1061,8 +1062,21 @@ html[data-theme="dark"] .cp-row{background:var(--card)}
 <script>
 
 // ══ FIREBASE ══
-const firebaseConfig = { databaseURL: 'https://alamristore-ad281-default-rtdb.firebaseio.com' };
+const firebaseConfig = {
+  apiKey: 'AIzaSyAwCpYupJGlHW2pvGkDHMVAwOlU2k05egQ',
+  appId: '1:64074946466:web:4f85c3994acf9e0bb684fb',
+  messagingSenderId: '64074946466',
+  authDomain: 'alamristore-ad281.firebaseapp.com',
+  projectId: 'alamristore-ad281',
+  databaseURL: 'https://alamristore-ad281-default-rtdb.firebaseio.com'
+};
+const AUTH_ON = firebaseConfig.apiKey.indexOf('PASTE') < 0;
 firebase.initializeApp(firebaseConfig);
+if(AUTH_ON){firebase.auth().signInAnonymously().catch(function(e){console.warn('anonymous auth failed',e&&e.code)})}
+window.onAuth=function(fn){
+  if(!AUTH_ON||firebase.auth().currentUser){fn();return}
+  var un=firebase.auth().onAuthStateChanged(function(u){if(u){un();fn()}});
+};
 const db = firebase.database();
 
 // ══ STATE ══
@@ -1858,7 +1872,7 @@ function renderOrders(){
   box.innerHTML=tabs+body;
 }
 function watch(o){if(subs[o.key])return;subs[o.key]=1;try{db.ref('orders/'+o.key).on('value',function(s){var v=s.val();if(v){live[o.key]=v;st[o.key]=v.status}if(document.getElementById('p-orders').classList.contains('active'))renderOrders()},function(){})}catch(_){}}
-orders.slice(0,40).forEach(watch);
+onAuth(function(){orders.slice(0,40).forEach(watch)});
 const waSend=function(m){try{window.tgNotify(m)}catch(_){}};
 const profPhone=function(){try{return JSON.parse(localStorage.getItem('profileV16')||'{}').phone||''}catch(_){return ''}};
 // ---- cancel ----
@@ -1866,9 +1880,9 @@ window.cancelOrder=function(key){
   if(!isOpen(key)){showToast('🔒 بدأ التجهيز ولا يمكن الإلغاء');renderOrders();return}
   var d=live[key]||orders.find(function(x){return x.key===key})||{};
   uxAsk('إلغاء الطلب؟','لن تتمكن من التراجع بعد الإلغاء','نعم، إلغاء الطلب',function(){
-  db.ref('orders/'+key).transaction(function(cur){if(cur===null)return cur;if((cur.status||'new')!=='new')return;cur.status='cancelled';cur.cancelledBy='customer';cur.cancelledAt=Date.now();cur.stockRestored=true;return cur},function(err,ok){
+  db.ref('orders/'+key).transaction(function(cur){if(cur===null)return cur;if((cur.status||'new')!=='new')return;cur.status='cancelled';cur.cancelledBy='customer';cur.cancelledAt=Date.now();return cur},function(err,ok){
     if(err||!ok){showToast('🔒 بدأ تجهيز طلبك — لا يمكن إلغاؤه');return}
-    showToast('✅ تم إلغاء الطلب');try{window.__restoreOrder&&window.__restoreOrder(d)}catch(_){}waSend('*إلغاء طلب*\nالطلب '+(d.orderNum||d.num||'')+' تم إلغاؤه من قبل الزبون '+(d.customer||''))})},true)};
+    showToast('✅ تم إلغاء الطلب');waSend('*إلغاء طلب*\nالطلب '+(d.orderNum||d.num||'')+' تم إلغاؤه من قبل الزبون '+(d.customer||''))})},true)};
 // ---- edit ----
 let ed=null;
 const edCalc=function(){
@@ -1931,7 +1945,7 @@ window.restoreOrders=function(){
 const _so=submitOrder; submitOrder=function(){
   const orig=db.ref;
   db.ref=function(path){const r=orig.call(db,path);
-    if(path==='orders'){const pu=r.push.bind(r);r.push=function(v){try{v.pointsEarned=window.cartPts?window.cartPts():0;v.pk=window.pkeyOf?window.pkeyOf(v.phone):"";v.rawFee=parseInt((document.getElementById('ordRegion')||{}).value)||0;v.notes=((document.getElementById('ordNotes')||{}).value||'').trim();v.coupon=window.__cpSnap?window.__cpSnap():null;v.items=(v.items||[]).map(function(it,ix){return Object.assign({},it,{id:(cart[ix]&&cart[ix].id)||null,img:(cart[ix]&&cart[ix].img)||null})})}catch(_){}
+    if(path==='orders'){const pu=r.push.bind(r);r.push=function(v){try{v.pointsEarned=window.cartPts?window.cartPts():0;v.pk=window.pkeyOf?window.pkeyOf(v.phone):"";v.rawFee=parseInt((document.getElementById('ordRegion')||{}).value)||0;v.notes=((document.getElementById('ordNotes')||{}).value||'').trim();v.coupon=window.__cpSnap?window.__cpSnap():null;v.status='new';v.uid=(window.firebase&&firebase.auth().currentUser||{}).uid||null;v.items=(v.items||[]).map(function(it,ix){return Object.assign({},it,{id:(cart[ix]&&cart[ix].id)||null,img:(cart[ix]&&cart[ix].img)||null})})}catch(_){}
       const ref=pu(v);try{window.tgNotify(window.tgOrder(v))}catch(_){}try{window.afterOrderPush&&window.afterOrderPush(v)}catch(_){}
       const o={key:ref.key,num:v.orderNum,orderNum:v.orderNum,date:v.date,total:v.total,items:v.items,customer:v.customer,phone:v.phone,address:v.address,zone:v.zone,discount:v.discount,freeShipping:v.freeShipping,rawFee:v.rawFee,pointsEarned:v.pointsEarned,status:'new'};
       orders=[o,...orders].slice(0,100);saveO();watch(o);hub();return ref}}
@@ -1970,31 +1984,31 @@ function listen(){if(watch0){watch0.off();watch0=null}var k=pkey(prof().phone);i
   watch0=db.ref('points/'+k+'/balance');watch0.on('value',function(s){bal=s.val()||0;render()},function(){})}
 db.ref('pointsShop').on('value',function(s){var v=s.val()||{};shop=Object.keys(v).map(function(id){return Object.assign({},v[id],{id:id})}).filter(function(x){return x.active!==false}).sort(function(a,b){return num(a.cost)-num(b.cost)});render()},function(){});
 function watchR(r){if(!r||!r.key)return;db.ref('redeems/'+r.key).on('value',function(s){rst[r.key]=s.val();render()},function(){})}
-rds.slice(0,15).forEach(watchR);listen();
+onAuth(function(){rds.slice(0,15).forEach(watchR);listen()});
 const _sv=saveProfile;saveProfile=function(){_sv();listen()};
 window.savePtsPhone=function(){var v=($('ptsPhone').value||'').trim();if(pkey(v).length<10){showToast('⚠️ أدخل رقماً صحيحاً');return}
   var d=prof();d.phone=v;localStorage.setItem('profileV16',JSON.stringify(d));var u=$('uPhone');if(u)u.value=v;showToast('✅ تم حفظ الرقم');listen()};
+function held(){return rds.reduce(function(a,r){var st=(rst[r.key]||{}).status||'new';return a+(st==='new'?num(r.cost):0)},0)}
+function avail(){return Math.max(0,bal-held())}
 window.redeemReward=function(id){
   var it=shop.find(function(x){return x.id===id}),k=pkey(prof().phone);if(!it)return;
   if(!k){showToast('⚠️ أضف رقم هاتفك أولاً');return}
-  var cost=num(it.cost);
-  uxAsk('استبدال النقاط؟',fmt(cost)+' نقطة مقابل «'+it.name+'»','نعم، استبدل',function(){
-  db.ref('points/'+k+'/balance').transaction(function(b){b=b||0;if(b<cost)return;return b-cost},function(err,ok){
-    if(err||!ok){showToast('⚠️ رصيدك غير كافٍ');return}
+  var cost=num(it.cost);if(avail()<cost){showToast('⚠️ رصيدك المتاح غير كافٍ');return}
+  uxAsk('إرسال طلب استبدال؟',fmt(cost)+' نقطة مقابل «'+it.name+'» — تُخصم النقاط بعد موافقة المتجر','نعم، أرسل الطلب',function(){
     var pr=prof(),now=Date.now();
-    var r=db.ref('redeems').push({phone:k,rawPhone:pr.phone||'',name:pr.name||'',itemId:it.id,itemName:it.name,cost:cost,status:'new',ts:now,date:new Date().toLocaleDateString('ar-IQ')});
-    db.ref('points/'+k+'/history').push({ts:now,delta:-cost,reason:'استبدال: '+it.name});
+    var r=db.ref('redeems').push({phone:k,rawPhone:pr.phone||'',name:pr.name||'',itemId:it.id,itemName:it.name,cost:cost,status:'new',ts:now,date:new Date().toLocaleDateString('ar-IQ'),uid:(window.firebase&&firebase.auth().currentUser||{}).uid||null});
     var e={key:r.key,name:it.name,cost:cost,ts:now};rds=[e].concat(rds).slice(0,30);localStorage.setItem('myRedeemsV1',JSON.stringify(rds));watchR(e);
     try{window.tgNotify('*🎁 طلب استبدال نقاط*\n👤 '+(pr.name||'')+'\n📞 '+(pr.phone||'')+'\n🎯 '+it.name+'\n⭐ '+fmt(cost)+' نقطة')}catch(_){}
-    showToast('🎁 تم إرسال طلب الاستبدال');render()})})};
+    showToast('🎁 تم إرسال الطلب — بانتظار موافقة المتجر');render()})};
 function render(){
   var b=$('ptsBal');if(b)b.textContent=fmt(bal);
+  var sb=$('ptsSub');if(sb)sb.textContent=held()?('محجوز '+fmt(held())+' نقطة لطلبات قيد المراجعة'):'تُضاف النقاط بعد توصيل طلبك';
   var m=$('ptsMini');if(m)m.textContent=prof().phone?('رصيدك: '+fmt(bal)+' نقطة'):'اربح نقاطاً واستبدلها بجوائز';
   var g=$('ptsGate');if(g)g.style.display=prof().phone?'none':'block';
-  var gr=$('rwGrid');if(gr)gr.innerHTML=shop.length?shop.map(function(it){var ok=bal>=num(it.cost);
+  var gr=$('rwGrid');if(gr)gr.innerHTML=shop.length?shop.map(function(it){var ok=avail()>=num(it.cost);
     return '<div class="rw-card"><img class="rw-img" src="'+(it.img||PLACEHOLDER)+'" onerror="this.src=\''+PLACEHOLDER+'\'"><div class="rw-body"><div class="rw-name">'+escHtml(it.name)+'</div>'+(it.desc?'<div class="rw-desc">'+escHtml(it.desc)+'</div>':'')+'<div class="rw-cost"><i class="fa fa-star"></i>'+fmt(it.cost)+' نقطة</div><button class="rw-btn"'+(ok?'':' disabled')+' onclick="redeemReward(\''+it.id+'\')">'+(ok?'استبدال':'رصيد غير كافٍ')+'</button></div></div>'}).join(''):'<div class="empty-note"><i class="fa fa-gift"></i>لا توجد جوائز حالياً</div>';
   var list=$('rdList'),hd=$('rdHead');if(!list)return;hd.style.display=rds.length?'flex':'none';
-  var L={new:'قيد المعالجة',done:'تم التسليم',cancelled:'ملغي — أُعيدت نقاطك'};
+  var L={new:'قيد المراجعة',done:'تم التسليم',cancelled:'مرفوض'};
   list.innerHTML=rds.map(function(r){var s=rst[r.key]||{},st=s.status||'new';
     return '<div class="rd-card"><div class="rd-top"><span>'+escHtml(r.name)+'</span><span class="ord-chip'+(st==='done'?' done':st==='cancelled'?' bad':'')+'">'+(L[st]||L.new)+'</span></div><div class="rd-meta">'+fmt(r.cost)+' نقطة · '+new Date(r.ts).toLocaleDateString('ar-IQ')+'</div>'+(st==='done'&&s.note?'<div class="rd-code">'+escHtml(s.note)+'</div>':'')+'</div>'}).join('');
 }
@@ -2068,7 +2082,7 @@ var qmap=function(a){var m={};(a||[]).forEach(function(i){if(i.id)m[i.id]=(m[i.i
 window.__editCheck=function(oldI,newI){var o=qmap(oldI),n=qmap(newI);
   for(var id in n){var p=allProducts.find(function(x){return x.id===id}),s=stockOf(p);if(s!==null&&n[id]-(o[id]||0)>s)return '⚠️ '+(p?p.name:'')+': المتوفر '+(s+(o[id]||0))+' فقط'}return ''};
 window.__editStock=function(oldI,newI){var o=qmap(oldI),n=qmap(newI),ids=Object.keys(Object.assign({},o,n));
-  ids.forEach(function(id){var delta=(n[id]||0)-(o[id]||0);if(!delta)return;
+  ids.forEach(function(id){var delta=(n[id]||0)-(o[id]||0);if(delta<=0)return;
     db.ref('products/'+id+'/stock').transaction(function(c){if(c===null||c==='')return c;return Math.max(0,num(c)-delta)})})};
 // ───── المخزون ─────
 var _pr=prodRow;prodRow=function(p,i){var h=_pr(p,i);return isOut(p)?h.replace('class="prod-row','class="prod-row is-oos').replace('<img class="pr-img"','<span class="oos-tag">نفد المخزون</span><img class="pr-img"'):h};
@@ -2086,6 +2100,7 @@ var curPd=null;
 var _pq=pdChangeQty;pdChangeQty=function(d){_pq(d);var s=stockOf(allProducts.find(function(x){return x.id===curPd}));
   if(s!==null&&pdQty>s){pdQty=Math.max(1,s);pdUpdateUI();showToast('المتوفر '+s+' فقط')}};
 var _so=submitOrder;submitOrder=function(){
+  if(AUTH_ON&&!firebase.auth().currentUser){showToast('جاري تجهيز الاتصال...');firebase.auth().signInAnonymously().then(function(){submitOrder()}).catch(function(){showToast('⚠️ تعذّر الاتصال، حاول لاحقاً')});return}
   for(var k=0;k<cart.length;k++){var it=cart[k],s=stockOf(allProducts.find(function(x){return x.id===it.id}));
     if(s!==null&&it.qty>s){showToast('⚠️ '+it.name+': المتوفر '+s+' فقط');return}}
   _so()};
