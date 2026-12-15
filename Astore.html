@@ -739,6 +739,29 @@ html[data-theme="dark"] .hero-card,html[data-theme="dark"] .user-card{box-shadow
 .lb-count{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));right:0;left:0;text-align:center;color:#fff;font-size:12px;font-weight:800;pointer-events:none}
 html[data-theme="dark"] .cp-row{background:var(--card)}
 </style>
+<style id="ux-acct-css">.fa-eye{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}.fa-eye-slash{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='m3 3 18 18'/%3E%3C/svg%3E")}.fa-right-from-bracket{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E")}.fa-user-plus{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M19 8v6M22 11h-6'/%3E%3C/svg%3E")}
+.auth-hero{text-align:center;padding:2px 0 14px}
+.auth-logo{width:66px;height:66px;border-radius:22px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:31px;margin:0 auto 10px;box-shadow:0 14px 26px -10px rgba(255,74,40,.7)}
+.auth-hero h3{font-size:18px;font-weight:900}.auth-hero p{font-size:12px;color:var(--text2);font-weight:700;margin-top:4px}
+.auth-tabs{display:flex;gap:6px;background:var(--bg);padding:5px;border-radius:18px;margin-bottom:14px}
+.auth-tabs button{flex:1;height:42px;border:none;border-radius:14px;background:transparent;font-family:'Cairo';font-weight:900;font-size:13px;color:var(--text2);transition:.2s}
+.auth-tabs button.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.pw-wrap{position:relative}.pw-wrap .form-input{padding-left:50px}
+.pw-eye{position:absolute;left:6px;top:6px;width:40px;height:40px;border:none;background:transparent;color:var(--text2);font-size:20px;display:flex;align-items:center;justify-content:center}
+.auth-hint{font-size:10.5px;color:var(--text2);font-weight:700;line-height:1.6;padding:0 4px}
+.auth-forgot{font-size:12px;font-weight:800;color:var(--primary);text-align:left;padding:4px 6px 0;cursor:pointer}
+.auth-err{display:none;margin-top:12px;background:rgba(255,59,48,.1);color:var(--red);border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;text-align:center;line-height:1.6}
+.auth-err.ok{background:var(--green-soft);color:var(--green)}
+.auth-guest{width:100%;margin-top:12px;background:transparent;border:none;color:var(--text2);font-family:'Cairo';font-weight:800;font-size:12.5px;padding:8px;text-decoration:underline}
+.acct-card{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:24px;padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.acct-ic,.acct-av{width:46px;height:46px;border-radius:16px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;flex-shrink:0}
+.acct-av{background:var(--grad);color:#fff}
+.acct-tx{flex:1;min-width:0}.acct-tx b{display:block;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acct-tx small{font-size:11px;color:var(--text2);font-weight:700}
+.acct-card button{border:none;border-radius:14px;height:40px;padding:0 16px;font-family:'Cairo';font-weight:900;font-size:12px;background:var(--grad);color:#fff;box-shadow:0 8px 16px -6px rgba(255,74,40,.55);flex-shrink:0}
+.acct-card.on button{background:rgba(255,59,48,.1);color:var(--red);box-shadow:none}
+html[data-theme="dark"] .auth-tabs{background:#101015}
+html[data-theme="dark"] .auth-tabs button.on{background:#2A2A33}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -928,6 +951,7 @@ html[data-theme="dark"] .cp-row{background:var(--card)}
       <h3 class="user-name" id="displayName">مرحباً بك 👋</h3>
       <p class="user-sub">A-STORE — تسوق بكل سهولة</p>
     </div>
+    <div id="acctCard"></div>
     <div class="pts-mini" onclick="navTo('p-points',4)"><div class="pm-ic"><i class="fa fa-star"></i></div><div><b>نقاطي</b><small id="ptsMini">اربح نقاطاً واستبدلها بجوائز</small></div><i class="fa fa-chevron-left"></i></div>
     <div class="hub">
       <div class="hub-tile" onclick="navTo('p-favs',4)"><div class="hub-ic"><i class="fa fa-heart"></i></div><div><b>المفضلة</b><small id="hubFav">0 منتج</small></div></div>
@@ -967,15 +991,40 @@ html[data-theme="dark"] .cp-row{background:var(--card)}
   <div class="sub-head"><button class="sub-back" onclick="navBack()"><i class="fa fa-arrow-right"></i></button><h2>نقاطي</h2></div>
   <div class="pts-hero"><small>رصيدك الحالي</small><div class="pts-num"><i class="fa fa-star"></i><span id="ptsBal">0</span></div><div class="pts-sub" id="ptsSub">تُضاف النقاط بعد توصيل طلبك</div></div>
   <div class="card" id="ptsGate" style="margin:0 16px 12px;display:none">
-    <h4><i class="fa fa-user"></i> رقمك لتجميع النقاط</h4>
-    <input class="form-input" type="tel" id="ptsPhone" placeholder="رقم الهاتف (07xxxxxxxx)" style="margin-bottom:10px">
-    <button class="save-btn" onclick="savePtsPhone()"><i class="fa fa-check"></i> حفظ الرقم</button>
+    <h4><i class="fa fa-user"></i> سجّل دخولك لاستبدال نقاطك</h4>
+    <p style="font-size:12px;color:var(--text2);font-weight:700;margin-bottom:12px;line-height:1.7">نقاطك محفوظة، ولاستبدالها بالجوائز تحتاج حساباً. التسجيل يستغرق دقيقة.</p>
+    <button class="save-btn" onclick="openAuth('points')"><i class="fa fa-user-plus"></i> تسجيل / دخول</button>
   </div>
   <div class="sec-head"><div class="sec-title"><i class="fa fa-gift" style="color:#F5A524"></i>متجر النقاط</div></div>
   <div class="rw-grid" id="rwGrid"></div>
   <div class="sec-head" id="rdHead" style="display:none"><div class="sec-title"><i class="fa fa-receipt"></i>مكافآتي</div></div>
   <div id="rdList"></div>
 </div>
+
+<!-- AUTH SHEET -->
+<div class="modal-bg" id="authModal"><div class="modal-sheet">
+  <div class="modal-handle"></div>
+  <div class="auth-hero"><div class="auth-logo"><i class="fa fa-store"></i></div><h3 id="authTitle">مرحباً بك في A-STORE</h3><p id="authSub">أنشئ حساباً لحفظ طلباتك ونقاطك</p></div>
+  <div class="auth-tabs"><button id="atReg" class="on" onclick="authTab('reg')">حساب جديد</button><button id="atLog" onclick="authTab('log')">لدي حساب</button></div>
+  <div id="authReg">
+    <input class="form-input" id="arName" type="text" placeholder="الاسم الكامل" autocomplete="name" style="margin-bottom:10px">
+    <input class="form-input" id="arPhone" type="tel" placeholder="رقم الهاتف (07xxxxxxxxx)" autocomplete="tel" style="margin-bottom:10px">
+    <input class="form-input" id="arAddr" type="text" placeholder="العنوان الدقيق" autocomplete="street-address" style="margin-bottom:10px">
+    <div class="pw-wrap" style="margin-bottom:10px"><input class="form-input" id="arPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="new-password"><button type="button" class="pw-eye" onclick="togglePw('arPass',this)"><i class="fa fa-eye"></i></button></div>
+    <input class="form-input" id="arEmail" type="email" placeholder="البريد الإلكتروني (اختياري)" autocomplete="email" style="margin-bottom:6px;direction:ltr;text-align:right">
+    <div class="auth-hint">لاستعادة كلمة المرور لاحقاً: إن أدخلت بريداً ستسجّل به الدخول بدل الرقم.</div>
+    <button class="btn-primary" id="authBtnReg" style="margin-top:12px" onclick="doRegister()"><i class="fa fa-user-plus"></i> إنشاء الحساب</button>
+  </div>
+  <div id="authLog" style="display:none">
+    <input class="form-input" id="alId" type="text" placeholder="رقم الهاتف أو البريد الإلكتروني" autocomplete="username" style="margin-bottom:10px">
+    <div class="pw-wrap" style="margin-bottom:6px"><input class="form-input" id="alPass" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button type="button" class="pw-eye" onclick="togglePw('alPass',this)"><i class="fa fa-eye"></i></button></div>
+    <div class="auth-forgot" onclick="doForgot()">نسيت كلمة المرور؟</div>
+    <button class="btn-primary" id="authBtnLog" style="margin-top:8px" onclick="doLoginAcct()"><i class="fa fa-right-from-bracket"></i> تسجيل الدخول</button>
+  </div>
+  <div class="auth-err" id="authErr"></div>
+  <button class="auth-guest" id="authGuest" style="display:none" onclick="authGuest()">المتابعة كضيف بدون حساب</button>
+  <button class="more-btn" style="margin-top:10px" onclick="closeAuth()">إغلاق</button>
+</div></div>
 
 <!-- UX CONFIRM -->
 <div class="modal-bg" id="uxAsk"><div class="modal-sheet" style="text-align:center">
@@ -1072,7 +1121,7 @@ const firebaseConfig = {
 };
 const AUTH_ON = firebaseConfig.apiKey.indexOf('PASTE') < 0;
 firebase.initializeApp(firebaseConfig);
-if(AUTH_ON){firebase.auth().signInAnonymously().catch(function(e){window.__authErr=e&&e.code;console.warn('anonymous auth failed',e&&e.code)})}
+if(AUTH_ON){var __un0=firebase.auth().onAuthStateChanged(function(u){__un0();if(!u)firebase.auth().signInAnonymously().catch(function(e){window.__authErr=e&&e.code;console.warn('anonymous auth failed',e&&e.code)})})}
 window.onAuth=function(fn){
   if(!AUTH_ON||firebase.auth().currentUser){fn();return}
   var un=firebase.auth().onAuthStateChanged(function(u){if(u){un();fn()}});
@@ -1935,13 +1984,14 @@ window.reorder=function(key){
   var o=live[key]||orders.find(function(x){return x.key===key});if(!o)return;var n=0;
   (o.items||[]).forEach(function(i){var p=(i.id&&allProducts.find(function(x){return x.id===i.id}))||allProducts.find(function(x){return x.name===i.name});if(p){addToCart(p.id,null,i.qty);n++}});
   if(n){showToast('🛒 أُضيفت '+n+' منتج للسلة');setTimeout(function(){switchTab('p-cart',2)},500)}else showToast('⚠️ هذه المنتجات لم تعد متوفرة')};
-window.restoreOrders=function(){
-  var k=pkey2(profPhone());if(!k){showToast('⚠️ احفظ رقم هاتفك في "حسابي" أولاً');return}
-  db.ref('orders').orderByChild('pk').equalTo(k).once('value',function(s){
-    var v=s.val()||{},add=0;
+window.restoreOrders=function(silent){
+  var u=AUTH_ON&&firebase.auth().currentUser;if(!u||u.isAnonymous)return;
+  db.ref('orders').orderByChild('uid').equalTo(u.uid).once('value',function(snap){
+    var v=snap.val()||{},add=0;
     Object.keys(v).forEach(function(key){if(!orders.find(function(o){return o.key===key})){var x=v[key];var o={key:key,num:x.orderNum,date:x.date,total:x.total,items:x.items};orders.push(o);live[key]=x;st[key]=x.status;watch(o);add++}});
     orders.sort(function(a,b){return a.key<b.key?1:-1});orders=orders.slice(0,100);saveO();hub();renderOrders();
-    showToast(add?'✅ تمت استعادة '+add+' طلب':'لا توجد طلبات جديدة للاستعادة')},function(){showToast('⚠️ تعذّر الاتصال')})};
+    if(!silent)showToast(add?'✅ تمت استعادة '+add+' طلب':'لا توجد طلبات جديدة')
+  },function(){})};
 const _so=submitOrder; submitOrder=function(){
   const orig=db.ref;
   db.ref=function(path){const r=orig.call(db,path);
@@ -1965,6 +2015,8 @@ const iv=setInterval(()=>{if(allProducts.length||allCategories.length||Date.now(
 (function(){
 const pkey=function(p){p=String(p||'').replace(/\D/g,'');if(p.indexOf('00')===0)p=p.slice(2);if(p.charAt(0)==='0')p='964'+p.slice(1);return p};
 window.pkeyOf=pkey;
+const wk=function(){var u=AUTH_ON&&firebase.auth().currentUser;return u?u.uid:''};
+const isAcct2=function(){var u=AUTH_ON&&firebase.auth().currentUser;return !!(u&&!u.isAnonymous)};
 const prof=function(){try{return JSON.parse(localStorage.getItem('profileV16')||'{}')}catch(_){return {}}};
 const num=function(x){return parseInt(x)||0};
 window.cartPts=function(){return cart.reduce(function(s,i){var p=allProducts.find(function(x){return x.id===i.id})||i;return s+num(p.points)*i.qty},0)};
@@ -1980,7 +2032,7 @@ const _rc=renderCartPage;renderCartPage=function(){_rc();var f=$('cartFooter');i
   if(!e){e=document.createElement('div');e.id='cartPts';e.className='cart-pts';f.insertBefore(e,f.querySelector('.btn-primary'))}
   e.style.display=n>0?'flex':'none';e.innerHTML='<i class="fa fa-star"></i> ستحصل على <b>'+fmt(n)+'</b> نقطة بعد توصيل الطلب'};
 // wallet
-function listen(){if(watch0){watch0.off();watch0=null}var k=pkey(prof().phone);if(!k){bal=0;render();return}
+function listen(){if(watch0){watch0.off();watch0=null}var k=wk();if(!k){bal=0;render();return}
   watch0=db.ref('points/'+k+'/balance');watch0.on('value',function(s){bal=s.val()||0;render()},function(){})}
 db.ref('pointsShop').on('value',function(s){var v=s.val()||{};shop=Object.keys(v).map(function(id){return Object.assign({},v[id],{id:id})}).filter(function(x){return x.active!==false}).sort(function(a,b){return num(a.cost)-num(b.cost)});render()},function(){});
 function watchR(r){if(!r||!r.key)return;db.ref('redeems/'+r.key).on('value',function(s){rst[r.key]=s.val();render()},function(){})}
@@ -1991,20 +2043,28 @@ window.savePtsPhone=function(){var v=($('ptsPhone').value||'').trim();if(pkey(v)
 function held(){return rds.reduce(function(a,r){var st=(rst[r.key]||{}).status||'new';return a+(st==='new'?num(r.cost):0)},0)}
 function avail(){return Math.max(0,bal-held())}
 window.redeemReward=function(id){
-  var it=shop.find(function(x){return x.id===id}),k=pkey(prof().phone);if(!it)return;
-  if(!k){showToast('⚠️ أضف رقم هاتفك أولاً');return}
+  var it=shop.find(function(x){return x.id===id}),k=wk();if(!it)return;
+  if(!isAcct2()){openAuth('points');return}
   var cost=num(it.cost);if(avail()<cost){showToast('⚠️ رصيدك المتاح غير كافٍ');return}
   uxAsk('إرسال طلب استبدال؟',fmt(cost)+' نقطة مقابل «'+it.name+'» — تُخصم النقاط بعد موافقة المتجر','نعم، أرسل الطلب',function(){
     var pr=prof(),now=Date.now();
-    var r=db.ref('redeems').push({phone:k,rawPhone:pr.phone||'',name:pr.name||'',itemId:it.id,itemName:it.name,cost:cost,status:'new',ts:now,date:new Date().toLocaleDateString('ar-IQ'),uid:(window.firebase&&firebase.auth().currentUser||{}).uid||null});
+    var r=db.ref('redeems').push({phone:pkey(pr.phone),rawPhone:pr.phone||'',name:pr.name||'',itemId:it.id,itemName:it.name,cost:cost,status:'new',ts:now,date:new Date().toLocaleDateString('ar-IQ'),uid:(window.firebase&&firebase.auth().currentUser||{}).uid||null});
     var e={key:r.key,name:it.name,cost:cost,ts:now};rds=[e].concat(rds).slice(0,30);localStorage.setItem('myRedeemsV1',JSON.stringify(rds));watchR(e);
     try{window.tgNotify('*🎁 طلب استبدال نقاط*\n👤 '+(pr.name||'')+'\n📞 '+(pr.phone||'')+'\n🎯 '+it.name+'\n⭐ '+fmt(cost)+' نقطة')}catch(_){}
     showToast('🎁 تم إرسال الطلب — بانتظار موافقة المتجر');render()})};
+window.restoreRedeems=function(){
+  var u=AUTH_ON&&firebase.auth().currentUser;if(!u||u.isAnonymous)return;
+  db.ref('redeems').orderByChild('uid').equalTo(u.uid).once('value',function(snap){
+    var v=snap.val()||{};
+    Object.keys(v).forEach(function(key){if(!rds.find(function(r){return r.key===key})){var x=v[key];rds.push({key:key,name:x.itemName,cost:x.cost,ts:x.ts||0})}});
+    rds.sort(function(a,b){return (b.ts||0)-(a.ts||0)});rds=rds.slice(0,30);localStorage.setItem('myRedeemsV1',JSON.stringify(rds));
+    rds.forEach(watchR);render()},function(){})};
+if(AUTH_ON)firebase.auth().onAuthStateChanged(function(){listen()});
 function render(){
   var b=$('ptsBal');if(b)b.textContent=fmt(bal);
   var sb=$('ptsSub');if(sb)sb.textContent=held()?('محجوز '+fmt(held())+' نقطة لطلبات قيد المراجعة'):'تُضاف النقاط بعد توصيل طلبك';
-  var m=$('ptsMini');if(m)m.textContent=prof().phone?('رصيدك: '+fmt(bal)+' نقطة'):'اربح نقاطاً واستبدلها بجوائز';
-  var g=$('ptsGate');if(g)g.style.display=prof().phone?'none':'block';
+  var m=$('ptsMini');if(m)m.textContent=wk()?('رصيدك: '+fmt(bal)+' نقطة'):'اربح نقاطاً واستبدلها بجوائز';
+  var g=$('ptsGate');if(g)g.style.display=isAcct2()?'none':'block';
   var gr=$('rwGrid');if(gr)gr.innerHTML=shop.length?shop.map(function(it){var ok=avail()>=num(it.cost);
     return '<div class="rw-card"><img class="rw-img" src="'+(it.img||PLACEHOLDER)+'" onerror="this.src=\''+PLACEHOLDER+'\'"><div class="rw-body"><div class="rw-name">'+escHtml(it.name)+'</div>'+(it.desc?'<div class="rw-desc">'+escHtml(it.desc)+'</div>':'')+'<div class="rw-cost"><i class="fa fa-star"></i>'+fmt(it.cost)+' نقطة</div><button class="rw-btn"'+(ok?'':' disabled')+' onclick="redeemReward(\''+it.id+'\')">'+(ok?'استبدال':'رصيد غير كافٍ')+'</button></div></div>'}).join(''):'<div class="empty-note"><i class="fa fa-gift"></i>لا توجد جوائز حالياً</div>';
   var list=$('rdList'),hd=$('rdHead');if(!list)return;hd.style.display=rds.length?'flex':'none';
@@ -2150,6 +2210,116 @@ function renderRecent(){
 window.clearRecent=function(){localStorage.removeItem('recentV1');renderRecent()};
 var _rh=renderHome;renderHome=function(){_rh();renderRecent()};
 var _sp3=showPage;showPage=function(id,n,y){_sp3(id,n,y);if(id==='p-home')renderRecent()};
+})();
+</script>
+<script id="ux-acct">
+(function(){
+var DOM='@astore.app',ctx='',guestOK=false;
+var pk=function(p){return window.pkeyOf?window.pkeyOf(p):String(p||'').replace(/\D/g,'')};
+var cu=function(){return AUTH_ON?firebase.auth().currentUser:null};
+var isAcct=function(){var u=cu();return !!(u&&!u.isAnonymous)};
+var val=function(id){return ($(id).value||'').trim()};
+var emailFor=function(id){id=String(id||'').trim();if(id.indexOf('@')>0)return id.toLowerCase();var k=pk(id);return k.length>=10?k+DOM:''};
+var loadProf=function(){try{return JSON.parse(localStorage.getItem('profileV16')||'{}')}catch(_){return {}}};
+function errMsg(e){switch(e&&e.code){
+  case 'auth/email-already-in-use':return 'هذا الرقم أو البريد مسجّل مسبقاً — سجّل الدخول';
+  case 'auth/credential-already-in-use':return 'هذا الحساب مسجّل مسبقاً — سجّل الدخول';
+  case 'auth/invalid-email':return 'الرقم أو البريد غير صالح';
+  case 'auth/weak-password':return 'كلمة المرور ضعيفة — 6 أحرف على الأقل';
+  case 'auth/user-not-found':case 'auth/wrong-password':case 'auth/invalid-credential':case 'auth/invalid-login-credentials':return 'الرقم أو كلمة المرور غير صحيحة';
+  case 'auth/too-many-requests':return 'محاولات كثيرة — حاول بعد قليل';
+  case 'auth/network-request-failed':return 'تحقق من اتصالك بالإنترنت';
+  case 'auth/operation-not-allowed':case 'auth/admin-restricted-operation':return 'تسجيل الدخول بالبريد غير مفعّل في Firebase';
+  default:return 'تعذّر إتمام العملية ('+((e&&e.code)||'unknown')+')'}}
+function authErr(m,ok){var e=$('authErr');e.textContent=m;e.className='auth-err'+(ok?' ok':'');e.style.display=m?'block':'none'}
+function busy(b){['authBtnReg','authBtnLog'].forEach(function(id){var x=$(id);if(x){x.disabled=b;x.style.opacity=b?.6:1}})}
+window.togglePw=function(id,btn){var i=$(id),show=i.type==='password';i.type=show?'text':'password';btn.querySelector('i').className='fa '+(show?'fa-eye-slash':'fa-eye')};
+window.authTab=function(t){$('authReg').style.display=t==='reg'?'block':'none';$('authLog').style.display=t==='log'?'block':'none';
+  $('atReg').classList.toggle('on',t==='reg');$('atLog').classList.toggle('on',t==='log');authErr('')};
+window.openAuth=function(c){
+  if(!AUTH_ON){showToast('⚠️ الحسابات غير مفعّلة بعد');return}
+  ctx=c||'';
+  $('authTitle').textContent=ctx==='checkout'?'سجّل لإتمام طلبك':ctx==='points'?'سجّل لاستبدال نقاطك':'مرحباً بك في A-STORE';
+  $('authSub').textContent=ctx==='checkout'?'احفظ طلباتك ونقاطك وتابعها من أي هاتف':'أنشئ حساباً لحفظ طلباتك ونقاطك';
+  $('authGuest').style.display=ctx==='checkout'?'block':'none';
+  var pr=loadProf();if(pr.name&&!$('arName').value)$('arName').value=pr.name;if(pr.phone&&!$('arPhone').value)$('arPhone').value=pr.phone;if(pr.addr&&!$('arAddr').value)$('arAddr').value=pr.addr;
+  authTab('reg');busy(false);$('authModal').classList.add('open')};
+window.closeAuth=function(){$('authModal').classList.remove('open')};
+window.authGuest=function(){guestOK=true;closeAuth();try{openOrderModal()}catch(_){}};
+function applyProfile(d){
+  localStorage.setItem('profileV16',JSON.stringify({name:d.name||'',phone:d.phone||'',addr:d.addr||''}));
+  if($('uName'))$('uName').value=d.name||'';if($('uPhone'))$('uPhone').value=d.phone||'';if($('uAddr'))$('uAddr').value=d.addr||'';
+  if($('displayName'))$('displayName').textContent='مرحباً '+(d.name||'بك')+' 👋';
+  if($('hdrAddr')&&d.addr)$('hdrAddr').textContent=d.addr.split(' ').slice(0,3).join(' ');
+}
+window.doRegister=function(){
+  var name=val('arName'),phone=val('arPhone'),addr=val('arAddr'),pass=$('arPass').value,mail=val('arEmail').toLowerCase();
+  if(name.length<2){authErr('أدخل اسمك الكامل');return}
+  var k=pk(phone);if(!/^\d{11,15}$/.test(k)){authErr('رقم الهاتف غير صحيح');return}
+  if(addr.length<3){authErr('أدخل عنوانك');return}
+  if(pass.length<6){authErr('كلمة المرور 6 أحرف على الأقل');return}
+  if(mail&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){authErr('البريد الإلكتروني غير صالح');return}
+  var email=mail||(k+DOM);authErr('');busy(true);
+  var u=cu(),cred=firebase.auth.EmailAuthProvider.credential(email,pass);
+  var pr=(u&&u.isAnonymous)?u.linkWithCredential(cred):firebase.auth().createUserWithEmailAndPassword(email,pass);
+  pr.then(function(r){var user=(r&&r.user)||cu();
+    return db.ref('users/'+user.uid).set({name:name,phone:phone,pk:k,addr:addr,email:mail,ts:Date.now()}).then(function(){
+      busy(false);applyProfile({name:name,phone:phone,addr:addr});renderAcct();closeAuth();
+      showToast('🎉 تم إنشاء حسابك');
+      if(ctx==='checkout'){try{openOrderModal()}catch(_){}}
+      try{window.tgNotify&&window.tgNotify('*👤 حساب جديد*\n'+name+'\n📞 '+phone)}catch(_){}
+    })}).catch(function(e){busy(false);authErr(errMsg(e))});
+};
+window.doLoginAcct=function(){
+  var id=val('alId'),pass=$('alPass').value,email=emailFor(id);
+  if(!email||!pass){authErr('أدخل الرقم أو البريد وكلمة المرور');return}
+  authErr('');busy(true);
+  firebase.auth().signInWithEmailAndPassword(email,pass).then(function(r){
+    return db.ref('users/'+r.user.uid).once('value').then(function(s){
+      var d=s.val()||{};applyProfile(d);
+      ['myOrdersV1','myRedeemsV1','myCouponV1'].forEach(function(k){localStorage.removeItem(k)});
+      if(ctx==='checkout')localStorage.setItem('pendingCheckout','1');
+      location.reload()})
+  }).catch(function(e){busy(false);authErr(errMsg(e))});
+};
+window.doForgot=function(){
+  var id=val('alId');
+  if(id.indexOf('@')>0){firebase.auth().sendPasswordResetEmail(id).then(function(){authErr('📧 أُرسل رابط استعادة كلمة المرور إلى بريدك',true)}).catch(function(e){authErr(errMsg(e))})}
+  else authErr('الحسابات المسجّلة بالرقم فقط لا تُستعاد تلقائياً — تواصل مع المتجر عبر واتساب لمساعدتك');
+};
+window.doLogout=function(){
+  uxAsk('تسجيل الخروج؟','ستبقى بياناتك محفوظة في حسابك ويمكنك الدخول في أي وقت','نعم، خروج',function(){
+    firebase.auth().signOut().then(function(){['profileV16','myOrdersV1','myRedeemsV1','myCouponV1'].forEach(function(k){localStorage.removeItem(k)});location.reload()})},true)};
+function renderAcct(){
+  var c=$('acctCard');if(!c)return;
+  if(!AUTH_ON){c.innerHTML='';return}
+  if(isAcct()){var p=loadProf(),n=(p.name||'عميل').trim();
+    c.innerHTML='<div class="acct-card on"><div class="acct-av">'+escHtml(n.charAt(0))+'</div><div class="acct-tx"><b>'+escHtml(n)+'</b><small>'+escHtml(p.phone||'حسابك محفوظ')+' · حسابك محفوظ</small></div><button onclick="doLogout()">خروج</button></div>'}
+  else c.innerHTML='<div class="acct-card"><div class="acct-ic"><i class="fa fa-user"></i></div><div class="acct-tx"><b>سجّل دخولك</b><small>احفظ طلباتك ونقاطك على أي هاتف</small></div><button onclick="openAuth(\'profile\')">تسجيل</button></div>';
+}
+// صفحة «معلومات الشحن» تُزامَن مع الحساب
+var _sv=saveProfile;saveProfile=function(){_sv();var u=cu();
+  if(u&&!u.isAnonymous){var d=loadProf();db.ref('users/'+u.uid).update({name:d.name||'',phone:d.phone||'',pk:pk(d.phone),addr:d.addr||''}).catch(function(){})}
+  renderAcct()};
+// حساب أو ضيف قبل إتمام الطلب
+var _oom=openOrderModal;openOrderModal=function(){
+  if(AUTH_ON&&cart.length&&!isAcct()&&!guestOK){openAuth('checkout');return}
+  _oom()};
+var _sp4=showPage;showPage=function(id,n,y){_sp4(id,n,y);if(id==='p-profile')renderAcct()};
+if(AUTH_ON)onAuth(function(){
+  renderAcct();
+  if(isAcct()){
+    var u=cu();
+    if(!loadProf().name)db.ref('users/'+u.uid).once('value').then(function(s){if(s.val()){applyProfile(s.val());renderAcct()}}).catch(function(){});
+    if(window.restoreOrders)restoreOrders(true);
+    if(window.restoreRedeems)restoreRedeems();
+  }
+  if(localStorage.getItem('pendingCheckout')&&isAcct()){
+    localStorage.removeItem('pendingCheckout');
+    setTimeout(function(){try{switchTab('p-cart',2);openOrderModal()}catch(_){}},900);
+  }
+});
+document.addEventListener('DOMContentLoaded',renderAcct);
 })();
 </script>
 </body>
