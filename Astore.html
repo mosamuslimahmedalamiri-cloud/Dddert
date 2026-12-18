@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var t=localStorage.getItem('uxTheme')||'light';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');document.documentElement.setAttribute('data-accent',localStorage.getItem('uxAccent')||'coral')}catch(e){}})()</script>
+<script>(function(){try{var t=localStorage.getItem('uxTheme')||'light';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}})()</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FF5A3C">
@@ -792,18 +792,6 @@ html[data-theme="dark"] .ok-pts{background:rgba(245,165,36,.16);color:#FFC24D}
 @keyframes cfFall{to{transform:translateY(520px) rotate(720deg);opacity:0}}
 </style>
 <style id="ux-welcome-css">
-/* ══ ألوان التطبيق ══ */
-html[data-accent="purple"]{--primary:#7C4DFF;--primary-dark:#5B2FD6;--primary-soft:#F1EBFF;--grad:linear-gradient(135deg,#9B7BFF 0%,#6D3DF0 100%);--glow:109,61,240}
-html[data-accent="green"]{--primary:#12A66B;--primary-dark:#0A8553;--primary-soft:#E4F8EE;--grad:linear-gradient(135deg,#34D399 0%,#0E9F68 100%);--glow:14,159,104}
-.acc-title{font-size:12px;font-weight:900;color:var(--text2);margin:14px 4px 10px}
-.acc-row{display:flex;gap:10px;justify-content:space-around}
-.acc-item{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;cursor:pointer}
-.acc-item small{font-size:11px;font-weight:800;color:var(--text2)}
-.acc-dot{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;transition:.25s var(--ease);box-shadow:0 8px 16px -6px rgba(0,0,0,.25)}
-.acc-dot i{opacity:0;transform:scale(.4);transition:.25s var(--ease)}
-.acc-item.on .acc-dot{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--primary)}
-.acc-item.on .acc-dot i{opacity:1;transform:none}
-.acc-item.on small{color:var(--text)}
 /* ══ فئات دائرية ══ */
 .chips-scroll{gap:6px;padding:12px 16px 8px}
 .chips-scroll .chip,.chips-scroll .chip.active,.chips-scroll .chip:not(.active){flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;padding:0;background:transparent;box-shadow:none;border-radius:0;width:70px;color:var(--text2);font-size:11px;white-space:normal;text-align:center}
@@ -875,6 +863,9 @@ html[data-theme="dark"] .pd-sticky{background:rgba(26,26,32,.92)}
 .empty-cart{padding:40px 20px;text-align:center;gap:6px}
 .empty-cart span,.empty-note{font-weight:800}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+</style>
+<style id="ux-toast-css">.toast{bottom:calc(var(--nav-h) + 34px)}
+.unlock-toast{bottom:calc(var(--nav-h) + 92px)}
 </style>
 </head>
 <body>
@@ -1074,12 +1065,6 @@ html[data-theme="dark"] .pd-sticky{background:rgba(26,26,32,.92)}
     <div class="card">
       <h4><i class="fa fa-sparkle"></i> المظهر</h4>
       <div class="theme-seg" id="themeSeg"><button data-t="light" onclick="setTheme('light')">☀️ فاتح</button><button data-t="dark" onclick="setTheme('dark')">🌙 داكن</button><button data-t="auto" onclick="setTheme('auto')">🔄 تلقائي</button></div>
-      <div class="acc-title">لون التطبيق</div>
-      <div class="acc-row" id="accRow">
-        <div class="acc-item" data-a="coral" onclick="setAccent('coral')"><span class="acc-dot" style="background:linear-gradient(135deg,#FF7C4D,#FF4A28)"><i class="fa fa-check"></i></span><small>مرجاني</small></div>
-        <div class="acc-item" data-a="purple" onclick="setAccent('purple')"><span class="acc-dot" style="background:linear-gradient(135deg,#9B7BFF,#6D3DF0)"><i class="fa fa-check"></i></span><small>بنفسجي</small></div>
-        <div class="acc-item" data-a="green" onclick="setAccent('green')"><span class="acc-dot" style="background:linear-gradient(135deg,#34D399,#0E9F68)"><i class="fa fa-check"></i></span><small>أخضر</small></div>
-      </div>
     </div>
     <div class="card">
       <h4><i class="fa fa-id-card"></i> معلومات الشحن</h4>
@@ -2532,12 +2517,6 @@ var _ra=renderAds;renderAds=function(d){_ra(d);setTimeout(initAdSlider,60)};
 </script>
 <script id="ux-welcome">
 (function(){
-// ───── لون التطبيق ─────
-function accApply(){var a=localStorage.getItem('uxAccent')||'coral';document.documentElement.setAttribute('data-accent',a);
-  document.querySelectorAll('#accRow .acc-item').forEach(function(e){e.classList.toggle('on',e.getAttribute('data-a')===a)});
-  var m=document.querySelector('meta[name=theme-color]');if(m&&document.documentElement.getAttribute('data-theme')!=='dark')m.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--primary').trim()||'#FF5A3C')}
-window.setAccent=function(a){localStorage.setItem('uxAccent',a);accApply();showToast('🎨 تم تغيير لون التطبيق')};
-accApply();
 // ───── فئات دائرية ─────
 renderChips=function(){
   var el=$('chipsScroll');if(!el)return;
@@ -2666,5 +2645,4 @@ var _rc=renderCartPage;renderCartPage=function(){
 })();
 </script>
 </body>
-
 </html>
