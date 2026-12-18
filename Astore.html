@@ -867,6 +867,32 @@ html[data-theme="dark"] .pd-sticky{background:rgba(26,26,32,.92)}
 <style id="ux-toast-css">.toast{bottom:calc(var(--nav-h) + 34px)}
 .unlock-toast{bottom:calc(var(--nav-h) + 92px)}
 </style>
+<style id="ux-cartbar-css">
+/* ── زر عرض السلة داخل الرسالة ── */
+.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.toast-act{border:none;background:rgba(255,255,255,.16);color:#FFD27A;font-family:'Cairo';font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px}
+body.has-cartbar .toast{bottom:calc(var(--nav-h) + 112px)}
+body.has-cartbar .unlock-toast{bottom:calc(var(--nav-h) + 170px)}
+body.has-cartbar{padding-bottom:calc(var(--nav-h) + 96px)}
+/* ── شريط السلة العائم ── */
+#cartBar{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h) + 34px);z-index:4500;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--grad);color:#fff;border-radius:22px;padding:10px 10px 10px 14px;box-shadow:0 16px 32px -10px rgba(var(--glow),.65);cursor:pointer}
+#cartBar.show{display:flex;animation:slideUp .35s var(--ease)}
+.cb-l{display:flex;align-items:center;gap:11px;min-width:0}
+.cb-ic{position:relative;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.cb-ic b{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:999px;background:#fff;color:var(--primary-dark);font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.cb-tx{display:flex;flex-direction:column;line-height:1.35}
+.cb-tx span{font-size:10.5px;font-weight:800;opacity:.9}.cb-tx b{font-size:14.5px;font-weight:900}
+.cb-go{border:none;background:#fff;color:var(--primary-dark);font-family:'Cairo';font-weight:900;font-size:12.5px;border-radius:15px;height:42px;padding:0 16px;display:flex;align-items:center;gap:6px;flex-shrink:0}
+/* ── شريط التوصيل المجاني ── */
+.ship-strip{margin:8px 16px 4px;background:var(--card);border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:8px}
+.ship-strip.ok{background:var(--green-soft);color:var(--green)}
+.ship-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.ship-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .6s var(--ease)}
+.ship-strip.ok .ship-bar i{background:var(--green)}
+.ship-strip b{color:var(--primary)}.ship-strip.ok b{color:var(--green)}
+/* ── مشاركة المنتج ── */
+.pd-share{left:118px;width:44px;height:44px;border-radius:15px;font-size:19px}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -2642,6 +2668,57 @@ var _rc=renderCartPage;renderCartPage=function(){
   sec.style.display='block';
   sec.innerHTML='<div class="sec-head"><div class="sec-title"><i class="fa fa-sparkle" style="color:var(--primary)"></i>أكمل طلبك</div></div><div class="sim-scroll">'+sug.map(function(p,i){return miniCard(p,i)}).join('')+'</div>';
 };
+})();
+</script>
+<script id="ux-cartbar">
+(function(){
+var num=function(x){return parseInt(x)||0};
+var BAR_PAGES={'p-home':1,'p-cats':1,'p-favs':1};
+function curPage(){var a=document.querySelector('.page-node.active');return a?a.id:''}
+// ───── 1) زر «عرض السلة» داخل رسالة الإضافة ─────
+var _st=showToast;showToast=function(m){_st(m);var t=$('toast');if(!t)return;
+  if(/أُضيف للسلة/.test(m)){t.innerHTML=escHtml(m)+'<button class="toast-act" onclick="goCart()">عرض السلة</button>';t.classList.add('has-act')}
+  else t.classList.remove('has-act')};
+window.goCart=function(){var t=$('toast');if(t)t.classList.remove('show');try{switchTab('p-cart',2)}catch(_){}};
+// ───── 2) شريط السلة العائم ─────
+function bar(){var b=$('cartBar');if(b)return b;b=document.createElement('div');b.id='cartBar';b.onclick=function(){goCart()};document.body.appendChild(b);return b}
+function updateBar(){
+  var n=cart.reduce(function(s,i){return s+i.qty},0),sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
+  var show=n>0&&BAR_PAGES[curPage()],b=bar();
+  document.body.classList.toggle('has-cartbar',!!show);
+  b.classList.toggle('show',!!show);
+  if(show)b.innerHTML='<div class="cb-l"><div class="cb-ic"><i class="fa fa-bag-shopping"></i><b>'+n+'</b></div><div class="cb-tx"><span>سلتك</span><b>'+fmt(sub)+' د.ع</b></div></div><button class="cb-go">إتمام الطلب <i class="fa fa-chevron-left"></i></button>';
+}
+// ───── 3) شريط التوصيل المجاني ─────
+function updateStrip(){
+  var chips=$('chipsScroll');if(!chips)return;
+  var on=promoSettings.freeShip===true||promoSettings.freeShip==='true',min=num(promoSettings.freeShipMin)||30000,st=$('shipStrip');
+  if(!on){if(st)st.style.display='none';return}
+  if(!st){st=document.createElement('div');st.id='shipStrip';st.className='ship-strip';chips.insertAdjacentElement('beforebegin',st)}
+  st.style.display='flex';
+  var sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
+  if(sub>=min){st.className='ship-strip ok';st.innerHTML='<span>🎉 طلبك مؤهّل للتوصيل المجاني</span><div class="ship-bar"><i style="width:100%"></i></div>'}
+  else if(sub>0){st.className='ship-strip';st.innerHTML='<span>🚚 أضف <b>'+fmt(min-sub)+' د.ع</b> للحصول على توصيل مجاني</span><div class="ship-bar"><i style="width:'+Math.round(sub/min*100)+'%"></i></div>'}
+  else{st.className='ship-strip';st.innerHTML='<span>🚚 توصيل مجاني للطلبات فوق <b>'+fmt(min)+' د.ع</b></span><div class="ship-bar"><i style="width:0"></i></div>'}
+}
+var _ucb=updateCartBadge;updateCartBadge=function(){_ucb();try{updateBar();updateStrip()}catch(_){}};
+var _sp=showPage;showPage=function(id,n,y){_sp(id,n,y);updateBar()};
+var _rh=renderHome;renderHome=function(){_rh();updateStrip();updateBar()};
+var _up=updatePromo;updatePromo=function(a){_up(a);try{updateStrip()}catch(_){}};
+// ───── 6) مشاركة المنتج + فتحه من الرابط ─────
+window.shareProd=function(id){
+  var p=allProducts.find(function(x){return x.id===id});if(!p)return;
+  var url=location.origin+location.pathname+'#p='+encodeURIComponent(id);
+  var text='شاهد «'+p.name+'» في A-STORE — '+fmt(p.price)+' د.ع\n'+url;
+  if(navigator.share){navigator.share({title:p.name,text:text}).catch(function(){})}
+  else location.href='https://wa.me/?text='+encodeURIComponent(text)};
+var _op=openProdPage;openProdPage=function(id){_op(id);var hero=document.querySelector('#prodDetailContent .pd-hero');
+  if(hero)hero.insertAdjacentHTML('beforeend','<button class="pd-round-btn pd-share" onclick="shareProd(\''+id+'\')"><i class="fa fa-share-nodes"></i></button>')};
+var m=location.hash.match(/^#p=([^&]+)/);
+if(m){var deep=decodeURIComponent(m[1]),tries=0,iv=setInterval(function(){
+  if(allProducts.find(function(x){return x.id===deep})){clearInterval(iv);try{openProdPage(deep)}catch(_){}}
+  else if(++tries>40)clearInterval(iv)},250)}
+document.addEventListener('DOMContentLoaded',function(){updateBar();updateStrip()});
 })();
 </script>
 </body>
