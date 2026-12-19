@@ -867,32 +867,7 @@ html[data-theme="dark"] .pd-sticky{background:rgba(26,26,32,.92)}
 <style id="ux-toast-css">.toast{bottom:calc(var(--nav-h) + 34px)}
 .unlock-toast{bottom:calc(var(--nav-h) + 92px)}
 </style>
-<style id="ux-cartbar-css">
-/* ── زر عرض السلة داخل الرسالة ── */
-.toast.has-act{pointer-events:auto;display:flex;align-items:center;gap:12px}
-.toast-act{border:none;background:rgba(255,255,255,.16);color:#FFD27A;font-family:'Cairo';font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px}
-body.has-cartbar .toast{bottom:calc(var(--nav-h) + 112px)}
-body.has-cartbar .unlock-toast{bottom:calc(var(--nav-h) + 170px)}
-body.has-cartbar{padding-bottom:calc(var(--nav-h) + 96px)}
-/* ── شريط السلة العائم ── */
-#cartBar{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h) + 34px);z-index:4500;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--grad);color:#fff;border-radius:22px;padding:10px 10px 10px 14px;box-shadow:0 16px 32px -10px rgba(var(--glow),.65);cursor:pointer}
-#cartBar.show{display:flex;animation:slideUp .35s var(--ease)}
-.cb-l{display:flex;align-items:center;gap:11px;min-width:0}
-.cb-ic{position:relative;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
-.cb-ic b{position:absolute;top:-6px;right:-6px;min-width:19px;height:19px;border-radius:999px;background:#fff;color:var(--primary-dark);font-size:10.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px}
-.cb-tx{display:flex;flex-direction:column;line-height:1.35}
-.cb-tx span{font-size:10.5px;font-weight:800;opacity:.9}.cb-tx b{font-size:14.5px;font-weight:900}
-.cb-go{border:none;background:#fff;color:var(--primary-dark);font-family:'Cairo';font-weight:900;font-size:12.5px;border-radius:15px;height:42px;padding:0 16px;display:flex;align-items:center;gap:6px;flex-shrink:0}
-/* ── شريط التوصيل المجاني ── */
-.ship-strip{margin:8px 16px 4px;background:var(--card);border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:8px}
-.ship-strip.ok{background:var(--green-soft);color:var(--green)}
-.ship-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
-.ship-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .6s var(--ease)}
-.ship-strip.ok .ship-bar i{background:var(--green)}
-.ship-strip b{color:var(--primary)}.ship-strip.ok b{color:var(--green)}
-/* ── مشاركة المنتج ── */
-.pd-share{left:118px;width:44px;height:44px;border-radius:15px;font-size:19px}
-</style>
+
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -1328,7 +1303,7 @@ function syncFail(){
   renderHome(); renderCatsPage(); populateShippingSelect(); buildReels(true); updateCartBadge();
 }
 // ── مزامنة لكل عقدة على حدة + كاش للعمل بدون إنترنت ──
-const SYNC_NODES=['products','categories','shipping','promoSettings','banners','bannerSettings','adCards'];
+const SYNC_NODES=['products','categories','shipping','promoSettings','banners','bannerSettings','adCards','ratings'];
 let SD={}, sdSeen={}, sdLoaded=0, sdReady=false, sdTimer=null;
 function sdFire(){
   clearTimeout(sdTimer);
@@ -1341,7 +1316,10 @@ document.addEventListener('DOMContentLoaded',()=>{
       SD[n]=snap.val();
       if(!sdSeen[n]){sdSeen[n]=1;sdLoaded++;}
       if(sdReady||sdLoaded>=SYNC_NODES.length)sdFire();
-    },()=>{if(!sdReady){sdReady=true;syncFail();}});
+    },()=>{
+      if(n==='ratings'){if(!sdSeen[n]){sdSeen[n]=1;sdLoaded++;}if(sdReady||sdLoaded>=SYNC_NODES.length)sdFire();return;}
+      if(!sdReady){sdReady=true;syncFail();}
+    });
   });
   setTimeout(()=>{if(!sdReady){sdFire();}},7000);
 });
@@ -2032,6 +2010,7 @@ const isOpen=function(k){var s=sOf(k);return !s||s==='new'};
 const isPast=function(k){var l=level(sOf(k));return l===3||l===-1};
 const money=function(x){return fmt(parseInt(x)||0)+' د.ع'};
 window.setOrdTab=function(t){tab=t;renderOrders()};
+window.__hasBought=function(pid){return orders.some(function(o){var d=live[o.key]||o;return level(sOf(o.key))===3&&(d.items||[]).some(function(i){return i.id===pid})})};
 function ocard(o){
   var d=live[o.key]||o,s=sOf(o.key),lv=level(s),past=isPast(o.key);
   var chip=lv<0?'<span class="ord-chip bad">'+(d.cancelledBy==='customer'?'ألغيته':'ملغي')+'</span>':lv===3?'<span class="ord-chip done">تم التسليم</span>':'<span class="ord-chip">'+STEPS[lv]+'</span>';
@@ -2670,26 +2649,28 @@ var _rc=renderCartPage;renderCartPage=function(){
 };
 })();
 </script>
+
 <script id="ux-cartbar">
 (function(){
 var num=function(x){return parseInt(x)||0};
-var BAR_PAGES={'p-home':1,'p-cats':1,'p-favs':1};
-function curPage(){var a=document.querySelector('.page-node.active');return a?a.id:''}
-// ───── 1) زر «عرض السلة» داخل رسالة الإضافة ─────
-var _st=showToast;showToast=function(m){_st(m);var t=$('toast');if(!t)return;
-  if(/أُضيف للسلة/.test(m)){t.innerHTML=escHtml(m)+'<button class="toast-act" onclick="goCart()">عرض السلة</button>';t.classList.add('has-act')}
-  else t.classList.remove('has-act')};
-window.goCart=function(){var t=$('toast');if(t)t.classList.remove('show');try{switchTab('p-cart',2)}catch(_){}};
-// ───── 2) شريط السلة العائم ─────
-function bar(){var b=$('cartBar');if(b)return b;b=document.createElement('div');b.id='cartBar';b.onclick=function(){goCart()};document.body.appendChild(b);return b}
-function updateBar(){
-  var n=cart.reduce(function(s,i){return s+i.qty},0),sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
-  var show=n>0&&BAR_PAGES[curPage()],b=bar();
-  document.body.classList.toggle('has-cartbar',!!show);
-  b.classList.toggle('show',!!show);
-  if(show)b.innerHTML='<div class="cb-l"><div class="cb-ic"><i class="fa fa-bag-shopping"></i><b>'+n+'</b></div><div class="cb-tx"><span>سلتك</span><b>'+fmt(sub)+' د.ع</b></div></div><button class="cb-go">إتمام الطلب <i class="fa fa-chevron-left"></i></button>';
+// ───── بطاقة الإضافة للسلة ─────
+var cardTimer=null;
+function cartCard(name){
+  var p=allProducts.find(function(x){return x.name===name})||{name:name};
+  var el=$('cartCard');if(!el){el=document.createElement('div');el.id='cartCard';document.body.appendChild(el)}
+  function fill(){var n=cart.reduce(function(s,i){return s+i.qty},0),sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
+    el.innerHTML='<div class="cc-img">'+(p.img?'<img src="'+String(p.img).replace(/"/g,'&quot;')+'">':'<i class="fa fa-bag-shopping"></i>')+'<span class="cc-ok"><i class="fa fa-check"></i></span></div>'
+      +'<div class="cc-tx"><b>'+escHtml(name)+'</b><span>أُضيف للسلة · '+n+' منتج · '+fmt(sub)+' د.ع</span></div>'
+      +'<button class="cc-go" onclick="goCart()">عرض السلة <i class="fa fa-chevron-left"></i></button><i class="cc-bar"></i>'}
+  fill();setTimeout(fill,70);
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(cardTimer);cardTimer=setTimeout(function(){el.classList.remove('show')},3800);
 }
-// ───── 3) شريط التوصيل المجاني ─────
+var _st=showToast;showToast=function(m){
+  if(/أُضيف للسلة/.test(m)){var t=$('toast');if(t)t.classList.remove('show');cartCard(String(m).replace(/\s*أُضيف للسلة.*$/,'').trim());return}
+  _st(m)};
+window.goCart=function(){var c=$('cartCard');if(c)c.classList.remove('show');try{switchTab('p-cart',2)}catch(_){}};
+// ───── شريط التوصيل المجاني ─────
 function updateStrip(){
   var chips=$('chipsScroll');if(!chips)return;
   var on=promoSettings.freeShip===true||promoSettings.freeShip==='true',min=num(promoSettings.freeShipMin)||30000,st=$('shipStrip');
@@ -2701,11 +2682,10 @@ function updateStrip(){
   else if(sub>0){st.className='ship-strip';st.innerHTML='<span>🚚 أضف <b>'+fmt(min-sub)+' د.ع</b> للحصول على توصيل مجاني</span><div class="ship-bar"><i style="width:'+Math.round(sub/min*100)+'%"></i></div>'}
   else{st.className='ship-strip';st.innerHTML='<span>🚚 توصيل مجاني للطلبات فوق <b>'+fmt(min)+' د.ع</b></span><div class="ship-bar"><i style="width:0"></i></div>'}
 }
-var _ucb=updateCartBadge;updateCartBadge=function(){_ucb();try{updateBar();updateStrip()}catch(_){}};
-var _sp=showPage;showPage=function(id,n,y){_sp(id,n,y);updateBar()};
-var _rh=renderHome;renderHome=function(){_rh();updateStrip();updateBar()};
+var _ucb=updateCartBadge;updateCartBadge=function(){_ucb();try{updateStrip()}catch(_){}};
+var _rh=renderHome;renderHome=function(){_rh();updateStrip()};
 var _up=updatePromo;updatePromo=function(a){_up(a);try{updateStrip()}catch(_){}};
-// ───── 6) مشاركة المنتج + فتحه من الرابط ─────
+// ───── مشاركة المنتج ─────
 window.shareProd=function(id){
   var p=allProducts.find(function(x){return x.id===id});if(!p)return;
   var url=location.origin+location.pathname+'#p='+encodeURIComponent(id);
@@ -2718,7 +2698,91 @@ var m=location.hash.match(/^#p=([^&]+)/);
 if(m){var deep=decodeURIComponent(m[1]),tries=0,iv=setInterval(function(){
   if(allProducts.find(function(x){return x.id===deep})){clearInterval(iv);try{openProdPage(deep)}catch(_){}}
   else if(++tries>40)clearInterval(iv)},250)}
-document.addEventListener('DOMContentLoaded',function(){updateBar();updateStrip()});
+document.addEventListener('DOMContentLoaded',updateStrip);
+})();
+</script>
+<script id="ux-reviews">
+(function(){
+var num=function(x){return parseInt(x)||0};
+var rat=function(id){var r=((typeof SD!=='undefined'&&SD.ratings)||{})[id];if(!r)return null;var c=num(r.count);return c>0?{avg:num(r.sum)/c,c:c}:null};
+var star=function(n){var o='';for(var i=1;i<=5;i++)o+=i<=n?'★':'<em>★</em>';return o};
+var acct=function(){var u=AUTH_ON&&firebase.auth().currentUser;return !!(u&&!u.isAnonymous)};
+// نجوم على البطاقات
+var _mc=miniCard;miniCard=function(p,i,r){var h=_mc(p,i,r),g=rat(p.id);if(!g)return h;
+  return h.replace('<div class="mini-price">','<div class="mini-rate"><i class="fa fa-star-fill"></i>'+g.avg.toFixed(1)+' <small>('+g.c+')</small></div><div class="mini-price">')};
+var _pr=prodRow;prodRow=function(p,i){var h=_pr(p,i),g=rat(p.id);if(!g)return h;
+  return h.replace('<div class="pr-price-row">','<div class="pr-rate"><i class="fa fa-star-fill"></i>'+g.avg.toFixed(1)+' <small>('+g.c+' تقييم)</small></div><div class="pr-price-row">')};
+// قسم التقييمات في صفحة المنتج
+var _op=openProdPage;openProdPage=function(id){
+  _op(id);var p=allProducts.find(function(x){return x.id===id}),root=$('prodDetailContent'),sh=root&&root.querySelector('.pd-sheet');if(!p||!sh)return;
+  var g=rat(id),m=root.querySelector('.pd-meta');
+  if(g&&m)m.insertAdjacentHTML('afterbegin','<span class="rv-sumtag" style="margin-left:6px"><i class="fa fa-star-fill" style="color:#F5A524"></i>'+g.avg.toFixed(1)+' · '+g.c+' تقييم</span>');
+  var sec=document.createElement('div');sec.className='rv-sec';
+  sec.innerHTML='<div class="pd-divider"></div><div class="pd-label"><i class="fa fa-star"></i> التقييمات</div><div id="rvBox"><div class="rv-empty">جاري التحميل...</div></div><div id="rvAct"></div>';
+  var ss=sh.querySelector('.sim-scroll'),ref=ss&&ss.previousElementSibling&&ss.previousElementSibling.previousElementSibling;
+  if(ref&&ref.classList&&ref.classList.contains('pd-divider'))sh.insertBefore(sec,ref);else sh.appendChild(sec);
+  var act=sec.querySelector('#rvAct');
+  if(!acct())act.innerHTML='<button class="rv-btn" onclick="openAuth(\'profile\')">سجّل دخولك لتقييم المنتج</button>';
+  else if(window.__hasBought&&__hasBought(id))act.innerHTML='<button class="rv-btn" onclick="openReview(\''+id+'\')">⭐ قيّم هذا المنتج</button>';
+  else act.innerHTML='<div class="rv-hint">يمكنك تقييم المنتج بعد استلام طلبك 🚚</div>';
+  loadReviews(id)};
+function loadReviews(id){
+  db.ref('reviews/'+id).orderByChild('ts').limitToLast(8).once('value',function(s){
+    var box=$('rvBox');if(!box)return;var v=s.val()||{},list=Object.keys(v).map(function(k){return v[k]}).sort(function(a,b){return b.ts-a.ts});
+    box.innerHTML=list.length?list.map(function(r){return '<div class="rv-card"><div class="rv-top"><span>'+escHtml(r.name||'عميل')+'</span><span class="rv-stars">'+star(num(r.stars))+'</span></div>'+(r.text?'<div class="rv-text">'+escHtml(r.text)+'</div>':'')+'<div class="rv-date">'+new Date(r.ts).toLocaleDateString('ar-IQ')+'</div></div>'}).join(''):'<div class="rv-empty">لا توجد تقييمات بعد — كن أول من يقيّم ✨</div>'
+  },function(){var b=$('rvBox');if(b)b.innerHTML='<div class="rv-empty">التقييمات غير متاحة حالياً</div>'})}
+// نافذة التقييم
+var rvPid=null,rvStars=0;
+function rvEnsure(){var o=$('rvModal');if(o)return o;o=document.createElement('div');o.id='rvModal';o.className='modal-bg';
+  o.innerHTML='<div class="modal-sheet"><div class="modal-handle"></div><div class="modal-title" id="rvTitle">قيّم المنتج</div><div class="modal-sub">رأيك يساعد الزبائن الآخرين</div>'
+   +'<div class="rv-pick" id="rvPick">'+[1,2,3,4,5].map(function(i){return '<button onclick="rvSet('+i+')">★</button>'}).join('')+'</div>'
+   +'<textarea class="rv-ta" id="rvText" maxlength="300" placeholder="اكتب تعليقك (اختياري)"></textarea>'
+   +'<button class="btn-primary" style="margin-top:14px" onclick="submitReview()"><i class="fa fa-check"></i> إرسال التقييم</button><button class="more-btn" style="margin-top:10px" onclick="closeReview()">إغلاق</button></div>';
+  document.body.appendChild(o);return o}
+window.rvSet=function(n){rvStars=n;document.querySelectorAll('#rvPick button').forEach(function(b,i){b.classList.toggle('on',i<n)})};
+window.openReview=function(id){
+  var u=firebase.auth().currentUser;if(!u||u.isAnonymous){openAuth('profile');return}
+  rvPid=id;var o=rvEnsure(),p=allProducts.find(function(x){return x.id===id});$('rvTitle').textContent='قيّم «'+(p?p.name:'المنتج')+'»';
+  rvSet(0);$('rvText').value='';
+  db.ref('reviews/'+id+'/'+u.uid).once('value',function(s){var v=s.val();if(v){rvSet(num(v.stars));$('rvText').value=v.text||''}},function(){});
+  o.classList.add('open')};
+window.closeReview=function(){var o=$('rvModal');if(o)o.classList.remove('open')};
+window.submitReview=function(){
+  var u=firebase.auth().currentUser;if(!u||u.isAnonymous||!rvPid)return;
+  if(!rvStars){showToast('⚠️ اختر عدد النجوم');return}
+  var pid=rvPid,stars=rvStars,text=($('rvText').value||'').trim().slice(0,300),pr={};try{pr=JSON.parse(localStorage.getItem('profileV16')||'{}')}catch(_){}
+  var name=String(pr.name||'عميل').trim().split(' ')[0].slice(0,30)||'عميل';
+  Promise.all([db.ref('ratings/'+pid).once('value'),db.ref('reviews/'+pid+'/'+u.uid).once('value')]).then(function(r){
+    var rt=r[0].val()||{sum:0,count:0},old=r[1].val(),up={};
+    var rec={sum:num(rt.sum)-(old?num(old.stars):0)+stars,count:num(rt.count)+(old?0:1)};
+    up['reviews/'+pid+'/'+u.uid]={uid:u.uid,name:name,stars:stars,text:text,ts:Date.now()};up['ratings/'+pid]=rec;
+    return db.ref().update(up).then(function(){if(typeof SD!=='undefined'){SD.ratings=SD.ratings||{};SD.ratings[pid]=rec}})
+  }).then(function(){closeReview();showToast('⭐ شكراً لتقييمك');loadReviews(pid)}).catch(function(){showToast('⚠️ تعذّر إرسال التقييم')})};
+// ───── سحب للتحديث ─────
+var sy=0,sx=0,pull=false,dy=0,busy=false;
+var PAGES={'p-home':1,'p-cats':1,'p-orders':1,'p-favs':1,'p-points':1};
+function ind(){var e=$('ptr');if(!e){e=document.createElement('div');e.id='ptr';e.innerHTML='<i class="fa fa-rotate"></i>';document.body.appendChild(e)}return e}
+function curPage(){var a=document.querySelector('.page-node.active');return a?a.id:''}
+document.addEventListener('touchstart',function(e){
+  if(busy||window.scrollY>2||e.touches.length>1||document.querySelector('.modal-bg.open')||!PAGES[curPage()])return;
+  sy=e.touches[0].clientY;sx=e.touches[0].clientX;pull=true;dy=0},{passive:true});
+document.addEventListener('touchmove',function(e){
+  if(!pull)return;dy=e.touches[0].clientY-sy;var dx=e.touches[0].clientX-sx;
+  if(dy<8||Math.abs(dx)>Math.abs(dy)||window.scrollY>2){if(dy<0||Math.abs(dx)>Math.abs(dy)){pull=false;var i0=ind();i0.style.opacity=0}return}
+  var el=ind(),k=Math.min(dy*.55,80);el.style.opacity=Math.min(1,dy/70);
+  el.style.transform='translate(-50%,'+(k-90)+'px) scale('+(.6+Math.min(.4,dy/200))+') rotate('+(dy*3)+'deg)'},{passive:true});
+document.addEventListener('touchend',function(){
+  if(!pull)return;pull=false;var el=ind();
+  if(dy>=85)refresh(el);else{el.style.opacity=0;el.style.transform=''}},{passive:true});
+function refresh(el){
+  busy=true;el.style.opacity=1;el.style.transform='translate(-50%,0) scale(1)';el.classList.add('spin');if(navigator.vibrate)navigator.vibrate(12);
+  var done=0,N=SYNC_NODES.length,fin=function(ok){
+    if(window.restoreOrders)try{restoreOrders(true)}catch(_){}
+    setTimeout(function(){el.classList.remove('spin');el.style.opacity=0;el.style.transform='';busy=false;showToast(ok?'✓ تم التحديث':'⚠️ تعذّر التحديث')},500)};
+  var ok=true;
+  SYNC_NODES.forEach(function(n){db.ref(n).once('value').then(function(s){SD[n]=s.val()}).catch(function(){ok=false}).then(function(){
+    if(++done===N){try{syncHandler(SD);localStorage.setItem('dataCacheV1',JSON.stringify(SD))}catch(_){}fin(ok)}})});
+}
 })();
 </script>
 </body>
