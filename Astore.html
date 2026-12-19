@@ -868,6 +868,122 @@ html[data-theme="dark"] .pd-sticky{background:rgba(26,26,32,.92)}
 .unlock-toast{bottom:calc(var(--nav-h) + 92px)}
 </style>
 
+<style id="ux-cartbar-css">
+.unlock-toast{bottom:calc(var(--nav-h) + 118px)}
+/* ── بطاقة الإضافة للسلة ── */
+#cartCard{position:fixed;left:14px;right:14px;bottom:calc(var(--nav-h) + 34px);z-index:9998;display:flex;align-items:center;gap:12px;background:var(--card);border-radius:24px;padding:11px 12px;box-shadow:0 18px 40px -10px rgba(0,0,0,.28),0 0 0 1px var(--line);overflow:hidden;transform:translateY(30px) scale(.96);opacity:0;pointer-events:none;transition:.4s var(--ease)}
+#cartCard.show{transform:none;opacity:1;pointer-events:auto}
+.cc-img{position:relative;width:52px;height:52px;border-radius:17px;background:var(--bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--primary)}
+.cc-img img{width:100%;height:100%;object-fit:cover;border-radius:17px;opacity:1;animation:none;background:none}
+.cc-ok{position:absolute;bottom:-5px;left:-5px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;font-size:11px;animation:popIn .45s var(--ease)}
+.cc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cc-tx b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-tx span{font-size:11px;color:var(--text2);font-weight:800}
+.cc-go{border:none;background:var(--grad);color:#fff;font-family:'Cairo';font-weight:900;font-size:12px;border-radius:15px;height:42px;padding:0 15px;display:flex;align-items:center;gap:5px;box-shadow:0 8px 16px -6px rgba(var(--glow),.6);flex-shrink:0}
+.cc-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad);transform-origin:right;animation:ccBar 3.8s linear forwards;display:block}
+@keyframes ccBar{to{transform:scaleX(0)}}
+/* ── شريط التوصيل المجاني ── */
+.ship-strip{margin:8px 16px 4px;background:var(--card);border-radius:18px;padding:11px 14px;box-shadow:var(--shadow);font-size:12px;font-weight:800;display:flex;flex-direction:column;gap:8px}
+.ship-strip.ok{background:var(--green-soft);color:var(--green)}
+.ship-bar{height:7px;border-radius:99px;background:var(--line);overflow:hidden}
+.ship-bar i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width .6s var(--ease)}
+.ship-strip.ok .ship-bar i{background:var(--green)}
+.ship-strip b{color:var(--primary)}.ship-strip.ok b{color:var(--green)}
+.pd-share{left:118px;width:44px;height:44px;border-radius:15px;font-size:19px}
+</style>
+<style id="ux-reviews-css">.fa-star-fill{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8 5.8 21.1 7 14.2 2 9.3l6.9-1z'/%3E%3C/svg%3E")}
+/* ── التقييمات ── */
+.mini-rate,.pr-rate{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;color:#B26B00;margin-bottom:2px}
+.mini-rate i,.pr-rate i{font-size:12px;color:#F5A524}
+.mini-rate small,.pr-rate small{color:var(--text2);font-weight:700;font-size:10px}
+.rv-sec{margin-top:6px}
+.rv-card{background:var(--bg);border-radius:18px;padding:12px 14px;margin-bottom:9px}
+.rv-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:900}
+.rv-stars{color:#F5A524;letter-spacing:1px;font-size:13px}
+.rv-stars em{font-style:normal;color:var(--line)}
+.rv-text{font-size:12px;color:var(--text);font-weight:700;line-height:1.8;margin-top:5px}
+.rv-date{font-size:10px;color:var(--text2);font-weight:700;margin-top:3px}
+.rv-empty,.rv-hint{font-size:12px;color:var(--text2);font-weight:700;text-align:center;padding:10px}
+.rv-btn{width:100%;height:48px;border:none;border-radius:16px;background:var(--primary-soft);color:var(--primary-dark);font-family:'Cairo';font-weight:900;font-size:13px;margin-top:4px}
+.rv-sumtag{display:inline-flex;align-items:center;gap:4px;background:#FFF4D6;color:#B26B00;font-size:11px;font-weight:900;padding:5px 11px;border-radius:999px}
+html[data-theme="dark"] .rv-sumtag{background:rgba(245,165,36,.16);color:#FFC24D}
+.rv-pick{display:flex;justify-content:center;gap:8px;margin:6px 0 14px}
+.rv-pick button{border:none;background:transparent;font-size:38px;line-height:1;color:var(--line);transition:.2s var(--ease);padding:2px}
+.rv-pick button.on{color:#F5A524;transform:scale(1.12)}
+.rv-ta{width:100%;min-height:88px;border:none;border-radius:16px;background:var(--bg);padding:12px 14px;font-family:'Cairo';font-size:13px;font-weight:700;color:var(--text);resize:none;outline:none;user-select:text;-webkit-user-select:text}
+/* ── سحب للتحديث ── */
+#ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 112px);z-index:3500;width:44px;height:44px;border-radius:50%;background:var(--card);box-shadow:0 8px 22px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:21px;color:var(--primary);transform:translate(-50%,-90px) scale(.6);opacity:0;pointer-events:none}
+#ptr.spin i{animation:uxspin .8s linear infinite}
+@keyframes uxspin{to{transform:rotate(360deg)}}
+</style>
+<style id="ux-vivid-css">
+/* ═════ لمسة ألوان زاهية متناسقة ═════ */
+.mini-img,.pr-img,.cart-row img,.rw-img,.ad-card-img{background:linear-gradient(90deg,#FFE5DA 25%,#FFF6F0 50%,#FFE5DA 75%);background-size:200% 100%}
+html[data-theme="dark"] .mini-img,html[data-theme="dark"] .pr-img,html[data-theme="dark"] .cart-row img,html[data-theme="dark"] .rw-img,html[data-theme="dark"] .ad-card-img{background:linear-gradient(90deg,#2B1F1C 25%,#3C2B26 50%,#2B1F1C 75%);background-size:200% 100%}
+/* بطاقة الإضافة للسلة */
+#cartCard{background:linear-gradient(135deg,rgba(var(--glow),.13) 0%,rgba(255,182,39,.12) 100%),var(--card);box-shadow:0 22px 46px -14px rgba(var(--glow),.5),0 0 0 1.5px rgba(var(--glow),.25)}
+#cartCard::before{content:'';position:absolute;top:0;bottom:0;width:64px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:ccShine 1.5s .35s ease-out 1;pointer-events:none}
+@keyframes ccShine{to{left:125%}}
+.cc-img{background:linear-gradient(135deg,#FFD9C7,#FFE9B8);padding:3px;box-shadow:0 10px 20px -8px rgba(var(--glow),.65)}
+.cc-img img{border-radius:14px}
+.cc-ok{background:linear-gradient(135deg,#34D399,#0BA577);animation:popIn .45s var(--ease),ccPulse 1.6s .4s ease-out 2}
+@keyframes ccPulse{0%{box-shadow:0 0 0 0 rgba(18,196,139,.6)}100%{box-shadow:0 0 0 13px rgba(18,196,139,0)}}
+.cc-tx em{font-style:normal;color:#0BA577;font-weight:900}
+.cc-tx strong{color:var(--primary);font-weight:900}
+.cc-go{position:relative;overflow:hidden}
+.cc-go::after,.rv-btn::after{content:'';position:absolute;top:0;bottom:0;width:42px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:btnShine 2.4s 1s infinite}
+@keyframes btnShine{0%{left:-70px}55%,100%{left:130%}}
+.cc-bar{background:linear-gradient(90deg,#FF6B4A,#FFB627,#34D399)}
+html[data-theme="dark"] #cartCard{background:linear-gradient(135deg,rgba(var(--glow),.2) 0%,rgba(255,182,39,.12) 100%),#1A1A20}
+/* شريط التوصيل المجاني */
+.ship-strip{background:linear-gradient(135deg,#FFF2E9 0%,#FFE4CF 100%);color:#7A3516;box-shadow:0 12px 26px -14px rgba(var(--glow),.6),0 0 0 1px rgba(var(--glow),.14)}
+.ss-row{display:flex;align-items:center;gap:10px}
+.ss-ic{width:36px;height:36px;border-radius:12px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 8px 16px -6px rgba(var(--glow),.7);flex-shrink:0}
+.ship-bar{height:10px;background:rgba(255,255,255,.75);box-shadow:inset 0 1px 3px rgba(0,0,0,.1)}
+.ship-bar i{background:linear-gradient(90deg,#FF6B4A,#FFB627,#FF6B4A);background-size:200% 100%;animation:barFlow 2.2s linear infinite;box-shadow:0 0 12px rgba(255,150,60,.65)}
+@keyframes barFlow{to{background-position:-200% 0}}
+.ship-strip b{color:var(--primary-dark)}
+.ship-strip.ok{background:linear-gradient(135deg,#E4FBF0 0%,#C6F3DD 100%);color:#087A56;box-shadow:0 12px 26px -14px rgba(11,165,119,.65),0 0 0 1px rgba(11,165,119,.18)}
+.ship-strip.ok .ss-ic{background:linear-gradient(135deg,#34D399,#0BA577);box-shadow:0 8px 16px -6px rgba(11,165,119,.7)}
+.ship-strip.ok .ship-bar i{background:linear-gradient(90deg,#34D399,#0BA577,#34D399);background-size:200% 100%;box-shadow:0 0 12px rgba(18,196,139,.6)}
+.ship-strip.ok b{color:#087A56}
+html[data-theme="dark"] .ship-strip{background:linear-gradient(135deg,rgba(var(--glow),.2),rgba(255,182,39,.1)),#1A1A20;color:var(--text);box-shadow:0 0 0 1px rgba(var(--glow),.25)}
+html[data-theme="dark"] .ship-strip .ship-bar{background:rgba(255,255,255,.1)}
+html[data-theme="dark"] .ship-strip.ok{background:linear-gradient(135deg,rgba(18,196,139,.22),rgba(11,165,119,.12)),#1A1A20;color:#5EE0B0}
+/* التقييمات */
+.rv-sum{display:flex;align-items:center;gap:16px;background:linear-gradient(135deg,#FFF6DB,#FFE6B0);border-radius:22px;padding:14px 18px;margin-bottom:12px;box-shadow:0 14px 26px -16px rgba(245,165,36,.85)}
+.rv-big{font-size:40px;font-weight:900;line-height:1;background:linear-gradient(135deg,#FF8A00,#FFB627);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rv-sum small{font-size:11px;font-weight:800;color:#8A5A00}
+.rv-stars{background:linear-gradient(90deg,#FFB627,#FF8A00);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px;font-size:14px}
+.rv-sum .rv-stars{font-size:21px}
+.rv-stars em{-webkit-text-fill-color:#EADFC9;color:#EADFC9}
+.rv-card{display:flex;gap:11px;align-items:flex-start;background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:var(--shadow);border-inline-start:4px solid #FFB627}
+.rv-av{width:40px;height:40px;border-radius:14px;background:var(--grad);color:#fff;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 14px -6px rgba(var(--glow),.6)}
+.rv-main{flex:1;min-width:0}
+.rv-empty{background:linear-gradient(135deg,rgba(255,182,39,.12),rgba(var(--glow),.07));border-radius:20px;padding:20px 14px}
+.rv-emo{display:block;font-size:32px;margin-bottom:6px;animation:floaty 3s ease-in-out infinite}
+.rv-btn{position:relative;overflow:hidden;background:var(--grad);color:#fff;box-shadow:0 14px 26px -12px rgba(var(--glow),.75)}
+.rv-hint{background:var(--primary-soft);border-radius:16px;color:var(--primary-dark)}
+.rv-sumtag,.mini-rate,.pr-rate{background:linear-gradient(135deg,#FFF1C9,#FFE08A);color:#8A5200;padding:3px 9px;border-radius:999px}
+.mini-rate small,.pr-rate small{color:#A5701A}
+html[data-theme="dark"] .rv-sum{background:linear-gradient(135deg,rgba(245,165,36,.22),rgba(255,138,0,.12))}
+html[data-theme="dark"] .rv-sum small{color:#FFC24D}
+html[data-theme="dark"] .rv-sumtag,html[data-theme="dark"] .mini-rate,html[data-theme="dark"] .pr-rate{background:rgba(245,165,36,.2);color:#FFC24D}
+html[data-theme="dark"] .rv-stars em{-webkit-text-fill-color:#4A4338;color:#4A4338}
+html[data-theme="dark"] .rv-hint{background:rgba(var(--glow),.16);color:var(--text)}
+/* شاشة نجاح الطلب */
+.ok-card::before{content:'';position:absolute;top:0;left:0;right:0;height:140px;background:var(--grad)}
+.ok-card::after{content:'';position:absolute;top:0;left:0;right:0;height:140px;background:radial-gradient(circle at 18% 22%,rgba(255,255,255,.38),transparent 52%),radial-gradient(circle at 88% 82%,rgba(255,182,39,.6),transparent 56%)}
+.ok-ring{position:relative;z-index:2;width:104px;height:104px;border-radius:50%;background:#fff;margin:2px auto 0;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 32px -8px rgba(0,0,0,.3),0 0 0 9px rgba(255,255,255,.28);animation:popIn .5s var(--ease)}
+.ok-ring .ok-check{width:74px;height:74px}
+.ok-card h2{margin-top:34px}
+.ok-box{background:linear-gradient(135deg,rgba(var(--glow),.09),rgba(255,182,39,.12))}
+.ok-box b{color:var(--primary-dark)}
+.ok-pts{background:linear-gradient(135deg,#FFEAB4,#FFD27A);color:#8A5200;box-shadow:0 12px 22px -14px rgba(245,165,36,.95)}
+html[data-theme="dark"] .ok-pts{background:linear-gradient(135deg,rgba(245,165,36,.28),rgba(255,138,0,.18));color:#FFC24D}
+/* سحب للتحديث */
+#ptr{background:var(--grad);color:#fff;box-shadow:0 12px 26px -8px rgba(var(--glow),.75)}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
@@ -2471,7 +2587,7 @@ function okEnsure(){var o=$('uxOk');if(o)return o;o=document.createElement('div'
 window.showOrderSuccess=function(v){
   var o=okEnsure(),count=(v.items||[]).reduce(function(s,i){return s+num(i.qty)},0);
   o.innerHTML='<div class="ok-card"><div id="okConf"></div>'
-   +'<svg class="ok-check" viewBox="0 0 52 52"><circle class="ok-c" cx="26" cy="26" r="24" fill="none"/><path class="ok-p" fill="none" d="M14 27l8 8 16-17"/></svg>'
+   +'<div class="ok-ring"><svg class="ok-check" viewBox="0 0 52 52"><circle class="ok-c" cx="26" cy="26" r="24" fill="none"/><path class="ok-p" fill="none" d="M14 27l8 8 16-17"/></svg></div>'
    +'<h2>تم استلام طلبك! 🎉</h2><p class="ok-sub">سنجهّزه ونوصله لك بأسرع وقت</p>'
    +'<div class="ok-box"><div><span>رقم الطلب</span><b>'+escHtml(v.orderNum||'')+'</b></div><div><span>المنتجات</span><b>'+count+'</b></div><div><span>الإجمالي</span><b>'+fmt(v.total)+' د.ع</b></div></div>'
    +(num(v.pointsEarned)>0?'<div class="ok-pts">⭐ ستحصل على '+fmt(v.pointsEarned)+' نقطة بعد التوصيل</div>':'')
@@ -2660,7 +2776,7 @@ function cartCard(name){
   var el=$('cartCard');if(!el){el=document.createElement('div');el.id='cartCard';document.body.appendChild(el)}
   function fill(){var n=cart.reduce(function(s,i){return s+i.qty},0),sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
     el.innerHTML='<div class="cc-img">'+(p.img?'<img src="'+String(p.img).replace(/"/g,'&quot;')+'">':'<i class="fa fa-bag-shopping"></i>')+'<span class="cc-ok"><i class="fa fa-check"></i></span></div>'
-      +'<div class="cc-tx"><b>'+escHtml(name)+'</b><span>أُضيف للسلة · '+n+' منتج · '+fmt(sub)+' د.ع</span></div>'
+      +'<div class="cc-tx"><b>'+escHtml(name)+'</b><span><em>أُضيف للسلة</em> · '+n+' منتج · <strong>'+fmt(sub)+' د.ع</strong></span></div>'
       +'<button class="cc-go" onclick="goCart()">عرض السلة <i class="fa fa-chevron-left"></i></button><i class="cc-bar"></i>'}
   fill();setTimeout(fill,70);
   el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
@@ -2678,9 +2794,9 @@ function updateStrip(){
   if(!st){st=document.createElement('div');st.id='shipStrip';st.className='ship-strip';chips.insertAdjacentElement('beforebegin',st)}
   st.style.display='flex';
   var sub=cart.reduce(function(s,i){return s+num(i.price)*i.qty},0);
-  if(sub>=min){st.className='ship-strip ok';st.innerHTML='<span>🎉 طلبك مؤهّل للتوصيل المجاني</span><div class="ship-bar"><i style="width:100%"></i></div>'}
-  else if(sub>0){st.className='ship-strip';st.innerHTML='<span>🚚 أضف <b>'+fmt(min-sub)+' د.ع</b> للحصول على توصيل مجاني</span><div class="ship-bar"><i style="width:'+Math.round(sub/min*100)+'%"></i></div>'}
-  else{st.className='ship-strip';st.innerHTML='<span>🚚 توصيل مجاني للطلبات فوق <b>'+fmt(min)+' د.ع</b></span><div class="ship-bar"><i style="width:0"></i></div>'}
+  if(sub>=min){st.className='ship-strip ok';st.innerHTML='<div class="ss-row"><span class="ss-ic">🎉</span><span>طلبك مؤهّل للتوصيل المجاني</span></div><div class="ship-bar"><i style="width:100%"></i></div>'}
+  else if(sub>0){st.className='ship-strip';st.innerHTML='<div class="ss-row"><span class="ss-ic">🚚</span><span>أضف <b>'+fmt(min-sub)+' د.ع</b> للحصول على توصيل مجاني</span></div><div class="ship-bar"><i style="width:'+Math.round(sub/min*100)+'%"></i></div>'}
+  else{st.className='ship-strip';st.innerHTML='<div class="ss-row"><span class="ss-ic">🚚</span><span>توصيل مجاني للطلبات فوق <b>'+fmt(min)+' د.ع</b></span></div><div class="ship-bar"><i style="width:0"></i></div>'}
 }
 var _ucb=updateCartBadge;updateCartBadge=function(){_ucb();try{updateStrip()}catch(_){}};
 var _rh=renderHome;renderHome=function(){_rh();updateStrip()};
@@ -2727,9 +2843,11 @@ var _op=openProdPage;openProdPage=function(id){
   else act.innerHTML='<div class="rv-hint">يمكنك تقييم المنتج بعد استلام طلبك 🚚</div>';
   loadReviews(id)};
 function loadReviews(id){
-  db.ref('reviews/'+id).orderByChild('ts').limitToLast(8).once('value',function(s){
-    var box=$('rvBox');if(!box)return;var v=s.val()||{},list=Object.keys(v).map(function(k){return v[k]}).sort(function(a,b){return b.ts-a.ts});
-    box.innerHTML=list.length?list.map(function(r){return '<div class="rv-card"><div class="rv-top"><span>'+escHtml(r.name||'عميل')+'</span><span class="rv-stars">'+star(num(r.stars))+'</span></div>'+(r.text?'<div class="rv-text">'+escHtml(r.text)+'</div>':'')+'<div class="rv-date">'+new Date(r.ts).toLocaleDateString('ar-IQ')+'</div></div>'}).join(''):'<div class="rv-empty">لا توجد تقييمات بعد — كن أول من يقيّم ✨</div>'
+  db.ref('reviews/'+id).orderByChild('ts').limitToLast(8).once('value',function(snap){
+    var box=$('rvBox');if(!box)return;var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k]}).sort(function(a,b){return b.ts-a.ts});
+    var g=rat(id),sum=g?'<div class="rv-sum"><div class="rv-big">'+g.avg.toFixed(1)+'</div><div><div class="rv-stars">'+star(Math.round(g.avg))+'</div><small>من '+g.c+' تقييم</small></div></div>':'';
+    box.innerHTML=sum+(list.length?list.map(function(r){var nm=String(r.name||'عميل');
+      return '<div class="rv-card"><div class="rv-av">'+escHtml(nm.charAt(0))+'</div><div class="rv-main"><div class="rv-top"><span>'+escHtml(nm)+'</span><span class="rv-stars">'+star(num(r.stars))+'</span></div>'+(r.text?'<div class="rv-text">'+escHtml(r.text)+'</div>':'')+'<div class="rv-date">'+new Date(r.ts).toLocaleDateString('ar-IQ')+'</div></div></div>'}).join(''):'<div class="rv-empty"><span class="rv-emo">⭐</span>لا توجد تقييمات بعد — كن أول من يقيّم</div>')
   },function(){var b=$('rvBox');if(b)b.innerHTML='<div class="rv-empty">التقييمات غير متاحة حالياً</div>'})}
 // نافذة التقييم
 var rvPid=null,rvStars=0;
