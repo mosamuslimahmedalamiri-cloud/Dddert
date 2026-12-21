@@ -2,15 +2,29 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<style id="ux-boot">
+html{background:#FF5A3C linear-gradient(135deg,#FF7C4D 0%,#FF4A28 100%) fixed}
+#ux-splash{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#FF7C4D 0%,#FF4A28 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .45s ease,visibility .45s}
+#ux-splash.hide{opacity:0;visibility:hidden}
+#ux-splash .lg{width:88px;height:88px;border-radius:28px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;animation:uxPop .5s cubic-bezier(.2,.8,.2,1) both}
+#ux-splash .lg svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ux-splash b{font:900 22px 'Cairo',system-ui,sans-serif;letter-spacing:.5px;animation:uxUp .6s cubic-bezier(.2,.8,.2,1) .1s both}
+#ux-splash .sp-bar{width:54px;height:4px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden;margin-top:6px}
+#ux-splash .sp-bar i{display:block;width:40%;height:100%;border-radius:99px;background:#fff;animation:uxBar 1.1s ease-in-out infinite}
+@keyframes uxPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes uxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes uxBar{0%{transform:translateX(-120%)}100%{transform:translateX(280%)}}
+</style>
 <script>(function(){try{var t=localStorage.getItem('uxTheme')||'light';var d=t==='dark'||(t==='auto'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}})()</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#FF5A3C">
 <title>A-STORE</title>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ══ DESIGN TOKENS ══ */
 :root{
@@ -554,7 +568,7 @@ i[class*="fa-"]::before{content:""!important;display:block;width:1em;height:1em;
 /* toasts */
 .toast{background:rgba(28,28,30,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:12px 22px}
 /* splash */
-#ux-splash{position:fixed;inset:0;z-index:99999;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;pointer-events:none;animation:uxOut .45s ease 1s forwards}
+#ux-splash{position:fixed;inset:0;z-index:99999;background:var(--grad);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
 #ux-splash .lg{width:88px;height:88px;border-radius:28px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:42px;animation:popIn .5s var(--ease) both}
 #ux-splash b{font-size:22px;font-weight:900;letter-spacing:.5px;animation:fadeUp .6s var(--ease) .1s both}
 @keyframes uxOut{to{opacity:0;visibility:hidden}}
@@ -993,7 +1007,8 @@ html[data-theme="dark"] .ok-pts{background:linear-gradient(135deg,rgba(245,165,3
 </style>
 </head>
 <body>
-<div id="ux-splash"><div class="lg"><i class="fa fa-store"></i></div><b>A-STORE</b></div>
+<div id="ux-splash"><div class="lg"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12.5V20h14v-7.5M10 20v-4h4v4"/></svg></div><b>A-STORE</b><div class="sp-bar"><i></i></div></div>
+<script>window.__t0=Date.now();setTimeout(function(){var e=document.getElementById("ux-splash");if(e)e.classList.add("hide")},9000)</script>
 
 <!-- BANNER -->
 <div class="ad-banner" id="adBanner">
@@ -1338,6 +1353,9 @@ html[data-theme="dark"] .ok-pts{background:linear-gradient(135deg,rgba(245,165,3
 <div class="toast" id="toast"></div>
 <div class="unlock-toast" id="unlockToast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
 <script>
 
 // ══ FIREBASE ══
@@ -2923,6 +2941,17 @@ var _rcp=renderCatsPage;renderCatsPage=function(){
   _rcp();var l=$('catsList');if(!l)return;
   var n=allProducts.filter(function(p){return num(p.points)>0}).length;if(!n)return;
   l.insertAdjacentHTML('afterbegin','<div class="cat-row pts-cat-row" onclick="openCatPage(\''+PTS+'\')"><div class="cat-row-icon" style="background:linear-gradient(135deg,#FFB627,#FF7A1A)">⭐</div><div class="cat-row-info"><div class="cat-row-name">'+PTS+'</div><div class="cat-row-desc">اشترِها واجمع نقاطاً تستبدلها بجوائز</div><span class="cat-row-count">'+n+' منتج</span></div><i class="fa fa-chevron-left cat-row-arrow"></i></div>')};
+})();
+</script>
+<script id="ux-boot-js">
+(function(){
+var t0=window.__t0||Date.now(),done=false;
+function hide(){if(done)return;done=true;var e=document.getElementById('ux-splash');if(!e)return;e.classList.add('hide');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},700)}
+var iv=setInterval(function(){
+  var age=Date.now()-t0,ready=false;
+  try{ready=allProducts.length>0}catch(_){}
+  if((ready&&age>900)||age>7000){clearInterval(iv);hide()}
+},100);
 })();
 </script>
 </body>
