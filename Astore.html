@@ -1005,6 +1005,37 @@ html[data-theme="dark"] .ok-pts{background:linear-gradient(135deg,rgba(245,165,3
 .chips-scroll .chip-pts{color:#8A5200}
 .pts-cat-row{background:linear-gradient(135deg,rgba(255,182,39,.16),rgba(255,122,26,.08)),var(--card)!important;box-shadow:0 12px 26px -16px rgba(245,165,36,.9),0 0 0 1.5px rgba(245,165,36,.3)!important}
 </style>
+<style id="ux-od-css">
+.ord-thumbs{display:flex;align-items:center;margin:12px 0 6px;padding-inline-start:2px}
+.ord-thumb{width:44px;height:44px;border-radius:15px;background:var(--bg);border:2.5px solid var(--card);margin-inline-end:-11px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--primary);box-shadow:var(--shadow);flex-shrink:0}
+.ord-thumb img{width:100%;height:100%;object-fit:cover}
+.ord-thumb.more{background:var(--primary-soft);color:var(--primary-dark);font-size:12px;font-weight:900}
+.ord-more{width:100%;height:42px;margin-top:10px;border:none;border-radius:14px;background:var(--primary-soft);color:var(--primary-dark);font-family:'Cairo';font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:7px}
+.ord-more:active{transform:scale(.97)}
+.od-sheet{max-height:92vh;overflow-y:auto}
+.od-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.od-num{font-size:18px;font-weight:900}
+.od-date{font-size:11px;color:var(--text2);font-weight:700;margin-top:2px}
+.od-sec{background:var(--bg);border-radius:20px;padding:12px 14px;margin-top:12px}
+.od-t{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;margin-bottom:6px}
+.od-t i{color:var(--primary);font-size:17px}
+.od-item{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid var(--line)}
+.od-item:last-child{border:none}
+.od-img{width:58px;height:58px;border-radius:17px;background:var(--card);flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--primary);box-shadow:var(--shadow)}
+.od-img img{width:100%;height:100%;object-fit:cover}
+.od-it{flex:1;min-width:0}
+.od-it b{display:block;font-size:13px;font-weight:900;line-height:1.5}
+.od-it small{font-size:11px;color:var(--text2);font-weight:700}
+.od-lt{font-weight:900;font-size:12.5px;white-space:nowrap}
+.od-row{display:flex;justify-content:space-between;gap:14px;padding:6px 0;font-size:12.5px;font-weight:700}
+.od-row span:first-child{color:var(--text2);flex-shrink:0}
+.od-row span:last-child{font-weight:900;text-align:left;word-break:break-word}
+.od-row.disc span:last-child{color:var(--green)}
+.od-grand{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding-top:11px;border-top:1.5px dashed var(--line);font-weight:900;font-size:13.5px}
+.od-grand span:last-child{font-size:19px;color:var(--primary)}
+.od-pts{margin-top:10px;background:linear-gradient(135deg,#FFEAB4,#FFD27A);color:#8A5200;border-radius:12px;padding:8px 12px;font-size:11.5px;font-weight:800;text-align:center}
+html[data-theme="dark"] .od-pts{background:rgba(245,165,36,.2);color:#FFC24D}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12.5V20h14v-7.5M10 20v-4h4v4"/></svg></div><b>A-STORE</b><div class="sp-bar"><i></i></div></div>
@@ -2150,6 +2181,46 @@ const sOf=function(k){return (live[k]&&live[k].status)||st[k]};
 const isOpen=function(k){var s=sOf(k);return !s||s==='new'};
 const isPast=function(k){var l=level(sOf(k));return l===3||l===-1};
 const money=function(x){return fmt(parseInt(x)||0)+' د.ع'};
+/*OD-START*/
+var n0=function(x){return parseInt(x)||0};
+var PCH='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+function keyTime(k){k=String(k||'');if(k.length<8)return 0;var t=0;for(var i=0;i<8;i++){var x=PCH.indexOf(k.charAt(i));if(x<0)return 0;t=t*64+x}return (t>1.4e12&&t<Date.now()+864e5)?t:0}
+function imgFor(i){if(i.img)return i.img;var p=allProducts.find(function(x){return (i.id&&x.id===i.id)||x.name===i.name});return p&&p.img||''}
+function thumbs(d){
+  var it=d.items||[];if(!it.length)return '';
+  var show=it.slice(0,4).map(function(i){var im=imgFor(i);return '<div class="ord-thumb">'+(im?'<img src="'+String(im).replace(/"/g,'&quot;')+'" onerror="this.style.display=\'none\'">':'<i class="fa fa-bag-shopping"></i>')+'</div>'}).join('');
+  var more=it.length>4?'<div class="ord-thumb more">+'+(it.length-4)+'</div>':'';
+  return '<div class="ord-thumbs">'+show+more+'</div>'}
+window.showOrder=function(key){
+  var o=orders.find(function(x){return x.key===key})||{key:key},d=live[key]||o,items=d.items||[];
+  var s0=sOf(key),lv=level(s0),past=isPast(key);
+  var sub=items.reduce(function(a,i){return a+n0(i.price)*n0(i.qty)},0),disc=n0(d.discount),total=d.total!=null?n0(d.total):n0(o.total);
+  var fee=d.freeShipping?0:Math.max(0,total-sub+disc),qty=items.reduce(function(a,i){return a+n0(i.qty)},0);
+  var ms=keyTime(key),when=(d.date||o.date||'')+(ms?' · '+new Date(ms).toLocaleTimeString('ar-IQ',{hour:'2-digit',minute:'2-digit'}):'');
+  var chip=lv<0?'<span class="ord-chip bad">'+(d.cancelledBy==='customer'?'ألغيته':'ملغي')+'</span>':lv===3?'<span class="ord-chip done">تم التسليم</span>':'<span class="ord-chip">'+STEPS[lv]+'</span>';
+  var steps=(lv<0||past)?'':'<div class="ord-steps">'+STEPS.map(function(t,i){return '<div class="ord-step'+(i<=lv?' on':'')+'"><div class="ord-dot">'+(i<=lv?'<i class="fa fa-check"></i>':'')+'</div>'+t+'</div>'}).join('')+'</div>';
+  var list=items.map(function(i){var im=imgFor(i);
+    return '<div class="od-item"><div class="od-img">'+(im?'<img src="'+String(im).replace(/"/g,'&quot;')+'" onerror="this.style.display=\'none\'">':'<i class="fa fa-bag-shopping"></i>')+'</div><div class="od-it"><b>'+escHtml(i.name)+'</b><small>'+n0(i.qty)+' × '+fmt(n0(i.price))+' د.ع</small></div><div class="od-lt">'+fmt(n0(i.price)*n0(i.qty))+' د.ع</div></div>'}).join('');
+  var rows=[['الاسم',d.customer],['الهاتف',d.phone],['المنطقة',d.zone],['العنوان',d.address],['ملاحظات',d.notes]].filter(function(r){return r[1]}).map(function(r){return '<div class="od-row"><span>'+r[0]+'</span><span>'+escHtml(r[1])+'</span></div>'}).join('');
+  var act='';
+  if(!past&&lv>=0&&isOpen(key))act='<div class="ord-actions" style="margin-top:14px"><button class="ord-btn edit" onclick="closeOrder();editOrder(\''+key+'\')"><i class="fa fa-edit"></i> تعديل</button><button class="ord-btn del" onclick="closeOrder();cancelOrder(\''+key+'\')"><i class="fa fa-xmark"></i> إلغاء الطلب</button></div>';
+  else if(past)act='<div class="ord-actions" style="margin-top:14px"><button class="ord-btn re" onclick="closeOrder();reorder(\''+key+'\')"><i class="fa fa-rotate"></i> إعادة الطلب</button></div>';
+  var el=document.getElementById('ordDetail');
+  if(!el){el=document.createElement('div');el.id='ordDetail';el.className='modal-bg';el.onclick=function(e){if(e.target===el)closeOrder()};document.body.appendChild(el)}
+  el.innerHTML='<div class="modal-sheet od-sheet"><div class="modal-handle"></div>'
+   +'<div class="od-head"><div><div class="od-num">'+escHtml(d.orderNum||o.num||'#')+(d.edited?' <span class="ord-tag">معدّل</span>':'')+'</div><div class="od-date">'+when+'</div></div>'+chip+'</div>'+steps
+   +'<div class="od-sec"><div class="od-t"><i class="fa fa-bag-shopping"></i> المنتجات ('+qty+')</div>'+(list||'<div class="rv-empty">لا توجد تفاصيل لهذا الطلب</div>')+'</div>'
+   +(rows?'<div class="od-sec"><div class="od-t"><i class="fa fa-location-dot"></i> بيانات التوصيل</div>'+rows+'</div>':'')
+   +'<div class="od-sec"><div class="od-t"><i class="fa fa-receipt"></i> ملخص الحساب</div>'
+   +'<div class="od-row"><span>مجموع المنتجات</span><span>'+fmt(sub)+' د.ع</span></div>'
+   +(disc>0?'<div class="od-row disc"><span>الخصم'+(d.coupon&&d.coupon.code?' ('+escHtml(d.coupon.code)+')':'')+'</span><span>−'+fmt(disc)+' د.ع</span></div>':'')
+   +'<div class="od-row'+((d.freeShipping||fee<=0)?' disc':'')+'"><span>التوصيل</span><span>'+((d.freeShipping||fee<=0)?'مجاني 🎉':fmt(fee)+' د.ع')+'</span></div>'
+   +'<div class="od-grand"><span>الإجمالي النهائي</span><span>'+fmt(total)+' د.ع</span></div>'
+   +(n0(d.pointsEarned)>0?'<div class="od-pts">⭐ '+(lv===3?'حصلت على ':'ستحصل على ')+fmt(n0(d.pointsEarned))+' نقطة</div>':'')+'</div>'
+   +act+'<button class="more-btn" style="margin-top:12px" onclick="closeOrder()">إغلاق</button></div>';
+  el.classList.add('open')};
+window.closeOrder=function(){var e=document.getElementById('ordDetail');if(e)e.classList.remove('open')};
+/*OD-END*/
 window.setOrdTab=function(t){tab=t;renderOrders()};
 window.__hasBought=function(pid){return orders.some(function(o){var d=live[o.key]||o;return level(sOf(o.key))===3&&(d.items||[]).some(function(i){return i.id===pid})})};
 function ocard(o){
@@ -2161,7 +2232,7 @@ function ocard(o){
   if(!past){act=isOpen(o.key)?'<div class="ord-actions"><button class="ord-btn edit" onclick="editOrder(\''+o.key+'\')"><i class="fa fa-edit"></i> تعديل</button><button class="ord-btn del" onclick="cancelOrder(\''+o.key+'\')"><i class="fa fa-xmark"></i> إلغاء الطلب</button></div><div class="ord-hint">يمكنك التعديل أو الإلغاء قبل بدء التجهيز فقط</div>'
     :'<div class="ord-lock"><i class="fa fa-lock"></i> بدأ التجهيز — لا يمكن التعديل أو الإلغاء</div>'}
   else{act='<div class="ord-actions"><button class="ord-btn re" onclick="reorder(\''+o.key+'\')"><i class="fa fa-rotate"></i> إعادة الطلب</button></div>'}
-  return '<div class="ord-card"><div class="ord-top"><div><div class="ord-num">'+escHtml(d.orderNum||o.num||'#')+(d.edited?' <span class="ord-tag">معدّل</span>':'')+'</div><div class="ord-date">'+(d.date||o.date||'')+'</div></div>'+chip+'</div>'+steps+'<div class="ord-items">'+items+'</div><div class="ord-total"><span>الإجمالي</span><span>'+money(d.total!=null?d.total:o.total)+'</span></div>'+act+'</div>';
+  return '<div class="ord-card"><div class="ord-top"><div><div class="ord-num">'+escHtml(d.orderNum||o.num||'#')+(d.edited?' <span class="ord-tag">معدّل</span>':'')+'</div><div class="ord-date">'+(d.date||o.date||'')+'</div></div>'+chip+'</div>'+steps+thumbs(d)+'<div class="ord-items">'+items+'</div><div class="ord-total"><span>الإجمالي</span><span>'+money(d.total!=null?d.total:o.total)+'</span></div><button class="ord-more" onclick="showOrder(\''+o.key+'\')"><i class="fa fa-receipt"></i> تفاصيل الطلب</button>'+act+'</div>';
 }
 function renderOrders(){
   var box=document.getElementById('ordList');if(!box)return;
