@@ -3238,5 +3238,13 @@ var _sp=showPage;showPage=function(id,n,y){
     var h=document.createElement('div');h.className='reel-hint';h.innerHTML='<div><b>⬆</b> اسحب للأعلى للمنتج التالي · انقر مرتين للإعجاب</div>';document.body.appendChild(h);setTimeout(function(){h.remove()},3900)}};
 })();
 </script>
+<script id="ux-imgfallback">
+document.addEventListener('error',function(e){
+  var t=e.target;if(!t||t.tagName!=='IMG')return;var src=t.getAttribute('src')||'';
+  if(t.dataset.px||!/^https?:/.test(src)||src.indexOf('placehold.co')>=0||src.indexOf('images.weserv.nl')>=0)return;
+  t.dataset.px='1';e.stopImmediatePropagation();
+  t.src='https://images.weserv.nl/?url='+encodeURIComponent(src.replace(/^https?:\/\//,''))+'&w=700&output=jpg';
+},true);
+</script>
 </body>
 </html>
