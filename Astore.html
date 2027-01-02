@@ -1106,6 +1106,16 @@ body.reels-mode #reelFilter{display:flex}
 @keyframes hintUp{0%,100%{transform:translateY(3px)}50%{transform:translateY(-6px)}}
 @keyframes hintOut{to{opacity:0;visibility:hidden}}
 </style>
+<style id="ux-ntf-css">
+#ntfBanner{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:12px;right:12px;z-index:99993;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,rgba(var(--glow),.16),rgba(255,182,39,.14)),var(--card);border-radius:22px;padding:12px 14px;box-shadow:0 18px 40px -12px rgba(var(--glow),.55),0 0 0 1.5px rgba(var(--glow),.22);transform:translateY(-140%);transition:transform .45s var(--ease);cursor:pointer}
+#ntfBanner.show{transform:none}
+.nb-ic{width:44px;height:44px;border-radius:15px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;box-shadow:0 8px 16px -6px rgba(var(--glow),.7);animation:nbRing 1.2s ease .5s 2}
+@keyframes nbRing{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.nb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nb-tx b{font-size:13.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nb-tx span{font-size:11.5px;font-weight:700;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.nb-x{border:none;background:transparent;color:var(--text2);font-size:16px;width:30px;height:30px;flex-shrink:0}
+</style>
 </head>
 <body>
 <div id="ux-splash"><div class="lg"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 12.5V20h14v-7.5M10 20v-4h4v4"/></svg></div><b>A-STORE</b><div class="sp-bar"><i></i></div></div>
@@ -2157,7 +2167,7 @@ function initNotifs(){
       localStorage.setItem(key,String(t));
       const title=n.title||'A-STORE', body=n.body||'';
       if(window.AndroidApp&&window.AndroidApp.showNotif)window.AndroidApp.showNotif(title,body);
-      else showToast('🔔 '+title);
+      try{window.__showNtf&&window.__showNtf(n)}catch(_){}
     });
   }catch(e){}
 }
@@ -3245,6 +3255,23 @@ document.addEventListener('error',function(e){
   t.dataset.px='1';e.stopImmediatePropagation();
   t.src='https://images.weserv.nl/?url='+encodeURIComponent(src.replace(/^https?:\/\//,''))+'&w=700&output=jpg';
 },true);
+</script>
+<script id="ux-ntf">
+(function(){
+var hideT=null;
+window.__showNtf=function(n){
+  var el=$('ntfBanner');if(!el){el=document.createElement('div');el.id='ntfBanner';document.body.appendChild(el)}
+  el.innerHTML='<div class="nb-ic">🔔</div><div class="nb-tx"><b>'+escHtml(n.title||'A-STORE')+'</b><span>'+escHtml(n.body||'')+'</span></div><button class="nb-x" onclick="event.stopPropagation();closeNtf()">✕</button>';
+  el.onclick=function(){closeNtf();ntfGo(n)};
+  el.classList.remove('show');void el.offsetWidth;el.classList.add('show');
+  clearTimeout(hideT);hideT=setTimeout(closeNtf,7000);if(navigator.vibrate)navigator.vibrate([80,40,80])};
+window.closeNtf=function(){var e=$('ntfBanner');if(e)e.classList.remove('show')};
+function ntfGo(n){try{switch(n.action){
+  case 'product':if(n.actionValue)openProdPage(n.actionValue);break;
+  case 'category':if(n.actionValue)openCatPage(n.actionValue);break;
+  case 'reels':switchTab('p-reels',3);break;
+  case 'points':navTo('p-points',4);break}}catch(_){}}
+})();
 </script>
 </body>
 </html>
